@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Taos Mesa Land</title>
+<meta name="description" content="Get in touch about parcels on the Taos Mesa.">
+<link rel="canonical" href="https://taosmesa.land/contact.html">
+
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/design.css">
+
+<style>
+.contact-section { padding: var(--s-9) 0; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--s-8);
+  align-items: start;
+}
+@media (max-width: 880px) { .contact-grid { grid-template-columns: 1fr; gap: var(--s-6); } }
+.contact-info h1 { font-size: clamp(36px, 5vw, 64px); }
+.contact-info .lede { margin-bottom: var(--s-5); }
+.contact-info ul {
+  list-style: none; padding: 0; margin: var(--s-5) 0 0;
+  border-top: 1px solid var(--bone-3);
+}
+.contact-info li {
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--bone-3);
+  display: flex; justify-content: space-between;
+}
+.contact-info li span:first-child {
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3);
+}
+.contact-info li span:last-child {
+  font-family: var(--serif); font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" class="nav-back" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 13 4 8 9 3"/><line x1="4" y1="8" x2="14" y2="8"/></svg>Back</a>
+      <a href="index.html">Map</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="about.html">About Us</a>
+    </nav>
+    <a href="index.html" class="brand" aria-label="Taos Mesa Land — home">
+      <span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-sage active" style="padding:10px 22px;">Inquire</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <div class="eyebrow mb-3">Contact</div>
+        <h1>Send a note.</h1>
+        <p class="lede">Whether you've got eyes on a specific parcel or you're just curious what we have coming up &mdash; we read every message and reply within a day.</p>
+        <ul>
+          <li><span>Email</span><span>hello@taosmesa.land</span></li>
+          <li><span>Phone</span><span>By request</span></li>
+          <li><span>Based in</span><span>Taos, New Mexico</span></li>
+          <li><span>Hours</span><span>Mountain Time, mostly</span></li>
+        </ul>
+      </div>
+
+      <form id="contact-form"
+            name="general-contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/api/inquiry">
+        <input type="hidden" name="form-name" value="general-contact">
+        <p style="display:none;"><label>Don't fill this: <input name="bot-field"></label></p>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="topic">What's this about?</label>
+          <select id="topic" name="topic">
+            <option>A specific parcel</option>
+            <option>What you have coming up</option>
+            <option>Selling land to you</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Your note</label>
+          <textarea id="message" name="message" required placeholder="What's on your mind?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="footer-mark">TaosMesa.land</div>
+      <p class="small" style="color:var(--cream-3);max-width:38ch;letter-spacing:0.02em;">Small parcels of northern New Mexico, sold one at a time.</p>
+    </div>
+    <div>
+      <h4>Parcels</h4>
+      <ul>
+        <li><a href="index.html#map-section">Map</a></li>
+        <li><a href="index.html#featured">Featured</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="how-it-works.html#faq">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="legal/reservation-agreement.html">Reservation terms</a></li>
+        <li><a href="legal/sellers-disclosure.html">Seller's disclosure</a></li>
+        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="privacy-policy.html">Privacy policy</a></li>
+        <li><a href="terms-of-use.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© <span id="year"></span> Taos Mesa Land · Taos, New Mexico</span>
+    <span>taosmesa.land</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

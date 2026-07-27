@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Taos Mesa Land</title>
+<meta name="description" content="A small, owner-run land company selling parcels on the Taos Mesa, in northern New Mexico.">
+<link rel="canonical" href="https://taosmesa.land/about.html">
+
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/design.css">
+
+<style>
+.about-hero {
+  position: relative;
+  height: 50vh;
+  min-height: 360px;
+  background-image: url('images/about.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex; align-items: end;
+  color: var(--bone);
+  isolation: isolate;
+}
+.about-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(34,28,22,0) 30%, rgba(34,28,22,0.7) 100%);
+  z-index: -1;
+}
+.about-hero__inner {
+  width: 100%; max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--s-7);
+}
+.about-hero h1 {
+  font-size: clamp(40px, 6vw, 80px);
+  color: var(--bone);
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+.about-eyebrow {
+  font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--bone-2); margin-bottom: var(--s-3);
+}
+
+.about-body { padding: var(--s-9) 0; }
+.about-prose {
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.about-prose p { margin: 0 0 var(--s-5); }
+.about-prose .lede { font-size: 24px; line-height: 1.45; color: var(--ink); font-style: italic; font-family: var(--serif); margin-bottom: var(--s-6); }
+.about-prose .dropcap::first-letter {
+  font-family: var(--serif);
+  font-size: 4em;
+  float: left;
+  line-height: 0.9;
+  padding: 6px 8px 0 0;
+  color: var(--terracotta);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-7);
+  margin-top: var(--s-8);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--bone-3);
+}
+@media (max-width: 760px) { .values-grid { grid-template-columns: 1fr; gap: var(--s-5); } }
+.value h3 { font-size: 22px; margin-bottom: var(--s-2); color: var(--terracotta); font-style: italic; }
+.value p { font-size: 15px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" class="nav-back" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 13 4 8 9 3"/><line x1="4" y1="8" x2="14" y2="8"/></svg>Back</a>
+      <a href="index.html">Map</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="about.html" class="active">About Us</a>
+    </nav>
+    <a href="index.html" class="brand" aria-label="Taos Mesa Land — home">
+      <span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-sage" style="padding:10px 22px;">Inquire</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="about-hero">
+  <div class="about-hero__inner">
+    <div class="about-eyebrow">About</div>
+    <h1>Sold by someone who lives here.</h1>
+  </div>
+</section>
+
+<section class="about-body">
+  <div class="container-narrow">
+    <div class="about-prose">
+      <p class="lede">Taos Mesa Land is a small, owner-run land company in northern New Mexico. We acquire individual parcels on the volcanic mesa west of the Rio Grande Gorge, write them up honestly, and sell them one at a time.</p>
+
+      <p class="dropcap">There are bigger land companies that do this at scale &mdash; offering hundreds of lots in dozens of states, with sales teams and call centers. We're not that. We're a small operation, run from Taos. Each parcel on this site has been walked. Each photo was taken on the lot it shows. Each description tells you what the land is, what it isn't, and what we'd do if we were buying it.</p>
+
+      <p>We sell to people who want a place to build something modest, or to hold a piece of the high desert for the future, or to put up a small off-grid retreat. We don't sell to investment groups or speculators looking to flip in six months. If that's you, you'll be happier with another seller.</p>
+
+      <p>Buying raw land is unusual enough that most people are nervous about doing it online. Reasonable. Here's how we try to make it less nervous: every parcel is conveyed by a recorded special warranty deed &mdash; our binding, sueable promise that we've kept the title clean while we've owned it &mdash; and every listing links the county's own records so you can verify ownership yourself. Prefer a licensed title company with escrow and title insurance? Choose that at closing wherever an underwriter will write the parcel &mdash; same price. (Fair warning: many title insurers decline very low-priced rural lots as a matter of policy; see <a href="title-escrow.html">Closing, Explained</a> for how that works and what we offer instead.) The $1,000 reservation deposit is refundable, with terms set out in the <a href="legal/reservation-agreement.html">reservation agreement</a>. If you're local, you can walk the parcel before closing; if you're not, we'll take a video tour. We'd rather lose a sale than have someone buy land they're going to regret.</p>
+
+      <p>Our parcels are small &mdash; mostly building-lot size &mdash; in Taos County, west of the Rio Grande, between Tres Piedras and Carson. The land is high &mdash; seven thousand feet and change &mdash; and dry, and quiet. Sage, chamisa, juniper, and pinyon. Antelope come through some of the lots in winter. The Sangre de Cristos sit on the eastern horizon, blue at noon, gold at six.</p>
+
+      <p>If that sounds like the place you've been looking for, we'd love to hear from you.</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value">
+        <h3>Honest write-ups.</h3>
+        <p>What's on the lot, what isn't, and what we'd want to know if we were buying it. No stock photos, no euphemisms.</p>
+      </div>
+      <div class="value">
+        <h3>Special warranty deed, every time.</h3>
+        <p>Every parcel conveys by recorded special warranty deed &mdash; never quitclaim. We warrant the title against our own acts; want the full chain searched and insured? A title-company close is your option wherever an underwriter will write the parcel.</p>
+      </div>
+      <div class="value">
+        <h3>Refundable reservations.</h3>
+        <p>$1,000 holds a parcel for 30 days while you do your due diligence. Back out within the grace period and get your money back &mdash; no questions, no fine print.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="footer-mark">TaosMesa.land</div>
+      <p class="small" style="color:var(--cream-3);max-width:38ch;letter-spacing:0.02em;">Small parcels of northern New Mexico, sold one at a time.</p>
+    </div>
+    <div>
+      <h4>Parcels</h4>
+      <ul>
+        <li><a href="index.html#map-section">Map</a></li>
+        <li><a href="index.html#featured">Featured</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="how-it-works.html#faq">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="legal/reservation-agreement.html">Reservation terms</a></li>
+        <li><a href="legal/sellers-disclosure.html">Seller's disclosure</a></li>
+        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="privacy-policy.html">Privacy policy</a></li>
+        <li><a href="terms-of-use.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© <span id="year"></span> Taos Mesa Land · Taos, New Mexico</span>
+    <span>taosmesa.land</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

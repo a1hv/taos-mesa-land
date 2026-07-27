@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — Taos Mesa Land</title>
+<meta name="description" content="From browsing a parcel to a recorded deed in your name: how buying land from Taos Mesa Land actually works, step by step — plus the full FAQ on zoning, water, taxes, and closing.">
+<link rel="canonical" href="https://taosmesa.land/how-it-works.html">
+
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/design.css">
+
+<style>
+.hiw-hero { background: var(--cream); padding: var(--s-9) 0 var(--s-7); border-bottom: 1px solid var(--cream-3); text-align: center; }
+.hiw-hero h1 { margin: var(--s-3) 0 var(--s-4); font-size: clamp(38px, 5.5vw, 68px); }
+.hiw-hero p { color: var(--ink-2); max-width: 62ch; margin: 0 auto; font-size: 17px; line-height: 1.6; }
+
+.hiw-steps { padding: var(--s-9) 0; }
+.steps-list {
+  max-width: 820px;
+  margin: 0 auto;
+  counter-reset: step;
+}
+.step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: var(--s-5);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--cream-3);
+}
+.step:last-child { border-bottom: 0; }
+.step__num {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--bronze);
+  line-height: 1;
+}
+.step h2 {
+  font-size: 22px;
+  margin: 0 0 var(--s-2);
+  color: var(--ink);
+}
+.step p { font-size: 16px; line-height: 1.7; color: var(--ink-2); max-width: 62ch; margin: 0 0 var(--s-3); }
+.step p:last-child { margin-bottom: 0; }
+.step .fine { font-size: 13px; color: var(--ink-3); }
+@media (max-width: 640px) {
+  .step { grid-template-columns: 1fr; gap: var(--s-2); }
+}
+
+.intl-note {
+  max-width: 820px;
+  margin: var(--s-8) auto 0;
+  padding: var(--s-5);
+  background: var(--cream-2);
+  border-left: 3px solid var(--bronze);
+}
+.intl-note h3 {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0 0 var(--s-3);
+}
+.intl-note p { font-size: 15px; line-height: 1.65; color: var(--ink-2); margin: 0 0 var(--s-3); }
+.intl-note p:last-child { margin-bottom: 0; }
+
+.faq-hero { background: var(--cream); padding: var(--s-9) 0 var(--s-7); border-bottom: 1px solid var(--cream-3); text-align: center; }
+.faq-hero h1, .faq-hero .faq-title { margin: var(--s-3) 0; font-size: clamp(40px, 5.5vw, 72px); }
+.faq-hero p { color: var(--ink-2); max-width: 56ch; margin: 0 auto; font-size: 17px; line-height: 1.55; }
+
+.faq-jump {
+  display: flex; flex-wrap: wrap; gap: var(--s-2);
+  justify-content: center; margin: var(--s-5) auto 0;
+  max-width: 760px;
+}
+.faq-jump a {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 11px; letter-spacing: 0.20em; text-transform: uppercase;
+  border: 1px solid var(--cream-3);
+  color: var(--ink-2);
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-3);
+}
+.faq-jump a:hover { border-color: var(--bronze); color: var(--bronze); }
+
+.faq-body { padding: var(--s-7) 0 var(--s-9); }
+
+.faq-section {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: var(--s-7) 0;
+  border-bottom: 1px solid var(--cream-3);
+}
+.faq-section:last-child { border-bottom: 0; }
+.faq-section h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 0 0 var(--s-5);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.faq-section h2 .num {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 0.7em;
+  color: var(--bronze);
+  margin-right: 12px;
+  font-weight: 500;
+}
+
+details.qa {
+  border-bottom: 1px solid var(--cream-3);
+  padding: var(--s-4) 0;
+}
+details.qa:last-child { border-bottom: 0; }
+details.qa summary {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+  line-height: 1.4;
+}
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary::after {
+  content: '+';
+  font-family: var(--display);
+  font-size: 28px;
+  color: var(--bronze);
+  flex-shrink: 0;
+  font-weight: 400;
+  transition: transform 200ms;
+  line-height: 0.8;
+}
+details.qa[open] summary::after { content: '−'; }
+details.qa summary:hover { color: var(--bronze); }
+
+details.qa .a {
+  margin-top: var(--s-3);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+details.qa .a p { margin: 0 0 var(--s-3); }
+details.qa .a p:last-child { margin-bottom: 0; }
+details.qa .a strong { color: var(--ink); font-weight: 500; }
+.faq-hero { border-top: 1px solid var(--cream-3); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" class="nav-back" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 13 4 8 9 3"/><line x1="4" y1="8" x2="14" y2="8"/></svg>Back</a>
+      <a href="index.html">Map</a>
+      <a href="how-it-works.html" class="active">How It Works</a>
+      <a href="about.html">About Us</a>
+    </nav>
+    <a href="index.html" class="brand" aria-label="Taos Mesa Land — home">
+      <span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-sage" style="padding:10px 22px;">Inquire</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hiw-hero">
+  <span class="eyebrow">How It Works</span>
+  <h1>From a dot on the map<br>to a deed in your name.</h1>
+  <p>No sales calls, no pressure, no hidden steps. Here's exactly what happens between clicking "Reserve" and owning the land — in plain language, with nothing skipped.</p>
+</section>
+
+<section class="hiw-steps">
+  <div class="container">
+    <div class="steps-list">
+
+      <div class="step">
+        <div class="step__num">01</div>
+        <div>
+          <h2>Browse and pick a parcel</h2>
+          <p>Every parcel on the map has real photos, an honest description, and the specs that actually matter — acreage, access, utilities, zoning, and taxes. Nothing is dressed up. If something's a drawback, the listing says so.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__num">02</div>
+        <div>
+          <h2>Reserve with a $1,000 deposit</h2>
+          <p>Click "Reserve" on a parcel and pay a $1,000 deposit online. That takes the parcel off the market for 30 days. <strong>The deposit is fully refundable for any reason for the first 48 hours</strong>, and refundable for cause for the rest of the window — see the <a href="legal/reservation-agreement.html">Reservation Agreement</a> for the exact terms.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__num">03</div>
+        <div>
+          <h2>Do your due diligence and pick a closing method</h2>
+          <p>Within one business day you'll receive a seller's disclosure and a draft purchase agreement to review — before you're committed to anything beyond the reservation. Every listing links the county's own parcel record and exact GPS boundaries, so you can verify ownership, taxes, and acreage yourself, straight from the source. This is your window to call the county, price out water and power, and confirm the parcel is what you expect.</p>
+          <p>Then choose how you want to close. There are two ways, and the choice is entirely yours — see <a href="title-escrow.html">Closing, Explained</a> for the full comparison.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__num">04</div>
+        <div>
+          <h2>Close — the direct way, or through a title company</h2>
+          <p><strong>Direct close (most buyers, and most parcels under $10,000).</strong> You pay the balance by bank wire or card, we draft the new deed and email it to you for review, then we sign it before a notary and send it to the county clerk for recording. The county mails you the recorded original. No title company, no escrow fees, no closing costs beyond the county's recording fee — typically two to four weeks start to finish. The trade-off: no title insurance is issued at closing (you can purchase a policy on your own at any time later).</p>
+          <p><strong>Title-company close (our recommendation over $10,000, where available).</strong> A licensed title company acts as the neutral middleman: it investigates the chain of title, holds your funds in escrow, records the deed, and issues you <em>title insurance</em>. You don't release a dollar to us until the deed is recorded in your name. Title-company fees are paid by the buyer and typically run $500–$1,500; expect 30–45 days. One honest caveat: title insurers decide parcel-by-parcel what they'll write, and many decline very low-priced rural subdivision lots as a matter of policy &mdash; so this option depends on an underwriter's willingness for the specific parcel. Where insurance isn't available, we can pursue an <em>escrow-only</em> closing (a title company holds your funds and records the deed, without issuing a policy), subject to a company's willingness to accommodate it. Ask us about the specific parcel before you elect this route.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__num">05</div>
+        <div>
+          <h2>The deed is recorded — you own it</h2>
+          <p>Once the deed is recorded at the county clerk's office, the land is yours. The recorded original arrives in the mail. There's no HOA, no build timeline, and no further obligation to us.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="intl-note">
+      <h3>Buying from outside the U.S.</h3>
+      <p>Most of our buyers never set foot on the parcel before closing, and a good number aren't U.S. citizens or residents. None of that is a problem for the parcels we sell. A direct close is especially simple from abroad: under U.S. law only the <em>seller</em> signs the deed, so there's nothing for you to notarize in your country at all — you review the deed by email, send payment by international wire (or card), and the recorded deed is mailed to any address worldwide.</p>
+      <p>If you choose a title-company close instead, New Mexico title companies routinely handle mail-away signings and international SWIFT wires. For the specifics, see <a href="title-escrow.html">Closing, Explained</a> and the <a href="#purchasing">"I'm not a U.S. citizen" question</a> in the FAQ.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===================== FAQ (merged from faq.html) ===================== -->
+<section class="faq-hero" id="faq">
+  <span class="eyebrow">Common Questions, Direct Answers</span>
+  <h2 class="faq-title" style="margin: var(--s-3) 0; font-size: clamp(40px, 5.5vw, 72px);">Frequently Asked</h2>
+  <p>Everything we've been asked more than twice, answered honestly. If you don't find what you're looking for, <a href="contact.html">send us a note</a>.</p>
+
+  <nav class="faq-jump" aria-label="FAQ topics">
+    <a href="#property">The Property</a>
+    <a href="#zoning">Zoning &amp; Building</a>
+    <a href="#scouting">Scouting</a>
+    <a href="#purchasing">Purchasing</a>
+    <a href="#financing">Financing</a>
+    <a href="#refunds">Refunds</a>
+    <a href="#about-us">About Us</a>
+  </nav>
+</section>
+
+<section class="faq-body">
+
+  <!-- THE PROPERTY -->
+  <div class="faq-section" id="property">
+    <h2><span class="num">01</span>The Property</h2>
+
+    <details class="qa">
+      <summary>Can I build on this land?</summary>
+      <div class="a">
+        <p>Yes. Every parcel listed on this site is zoned to allow residential and agricultural use, and we don't list anything that can't be built on. <em>What</em> you can build, however, depends on the specific Taos County zoning ordinance and any restrictions on the underlying subdivision plat. We summarize the relevant zoning on each listing page, but for anything detailed &mdash; setback requirements, manufactured home rules, accessory dwellings, short-term rentals &mdash; the Taos County Planning &amp; Zoning Department is the only authoritative source. Their number and the link to their website are on every listing page.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Does the parcel have a well?</summary>
+      <div class="a">
+        <p>None of the parcels currently listed have an existing well. The Taos Mesa is high desert volcanic plateau and new wells are uncommon &mdash; partly because drilling through hundreds of feet of basalt is expensive, and partly because most residents go a different route (see the next question on water). If a parcel does come with an existing well, the listing page will say so prominently and include the well log and depth. Otherwise, plan on rain catchment + cisterns + hauling, or budget for a drill.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>How do I get water?</summary>
+      <div class="a">
+        <p>Most parcels on the Taos Mesa are off-grid &mdash; no well, no septic, no power at the lot. The honest answer surprises most people: <strong>most folks here don't drill wells at all.</strong> Drilling on the mesa is genuinely expensive &mdash; typical depths run 400&ndash;800 feet through hard volcanic basalt, at roughly $30&ndash;$60 per foot installed, which puts a new well in the <strong>$15,000&ndash;$40,000 range</strong> all-in (drill rig, casing, pump, pressure tank, wiring). That's often more than the cost of the land itself, and water quality at depth isn't guaranteed.</p>
+        <p>What most mesa residents actually do is far cheaper and easier than you'd think: a combination of <strong>roof-based rain catchment</strong> into above-ground or buried cisterns, plus <strong>hauling water</strong> from community wells (Tres Piedras, El Prado, and Taos itself all have public water-haul stations charging a few cents per gallon, and the West Rim water co-op runs a fill station on the mesa itself &mdash; see the West Rim MDWUA question below). A standard setup &mdash; a 2,500&ndash;5,000 gallon cistern, a small pump, and a metal roof catchment &mdash; runs around <strong>$3,000&ndash;$8,000</strong> and covers a single household indefinitely when paired with hauled top-ups during dry stretches.</p>
+        <p>Plenty of people on the mesa live entirely off catchment &amp; hauled water and never drill. Plenty of others drill. Both are valid. The point is: don't write off a parcel because you assume you'll need to spend $30K on a well &mdash; you almost certainly don't.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>How much are the property taxes?</summary>
+      <div class="a">
+        <p>Surprisingly little. For raw, undeveloped land on the Taos Mesa &mdash; particularly the small platted lots in places like Tres Piedras Estates and Carson Estates &mdash; property taxes are typically <strong>$5&ndash;$10 per year</strong>. That's not a typo. Assessed land values on these parcels run a few hundred dollars, and at Taos County's mill rate that translates to single-digit annual taxes. Many mesa landowners just pay a decade or more in advance to avoid the bookkeeping.</p>
+        <p>Once you build on the land, taxes will rise to reflect the improvements. For the underlying lot, the number is genuinely trivial. The exact most-recent annual tax is shown on every parcel's listing page, sourced from the Taos County Assessor.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>The county website says my parcel is "B50 Non-Residential." Does that mean I can't build a house?</summary>
+      <div class="a">
+        <p><strong>No.</strong> "B50" is a Taos County <em>Assessor</em> code for tax purposes &mdash; it's how the county calculates your property tax bill. It is <em>not</em> a zoning restriction and it does not prohibit residential building. New Mexico law (NMSA 7-38-17.1) presumes every parcel is non-residential for tax purposes until the owner files a Declaration of Residential Classification, typically once a primary residence is built and occupied. Vacant mesa lots almost always carry the non-residential default.</p>
+        <p>The actual buildability comes from Taos County's land-use ordinance, not the assessor code. Most mesa parcels (Carson Estates, Tres Piedras Estates, and adjacent subdivisions) sit in the County's default <strong>"County Rural Area"</strong> zone, which permits single-family residential including off-grid construction subject to standard setbacks (20'/10'), well/septic permits at the state level, and a Residential Zoning Clearance Permit. After you build and occupy, you file the Declaration of Residential Classification with the Assessor and the parcel's tax basis switches to the residential rate (with the 3% annual valuation cap that goes with it).</p>
+        <p>Buyers verify zoning specifically by pulling the parcel on the Taos County GIS map and calling Planning &amp; Zoning at <strong>575-737-6440</strong>. Sources: <a href="https://law.justia.com/codes/new-mexico/chapter-7/article-38/section-7-38-17-1/" target="_blank" rel="noopener">NMSA 7-38-17.1</a> &middot; <a href="https://taoscanyon.org/wp-content/uploads/2020/04/Taos-County-Ordinance-2018-02-Land-Use-Regulations-Final.pdf" target="_blank" rel="noopener">Taos County Ordinance 2018-02</a>.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Are the taxes current? Are there liens?</summary>
+      <div class="a">
+        <p>Yes, taxes are current; no, there are no liens. We pay the property taxes on every parcel in our inventory in full when due. Any taxes accrued between purchase and closing are pro-rated as of the closing date. You can verify tax status yourself on the county treasurer's site linked from every listing, and if you close through a title company, the title search and insurance will independently confirm the absence of liens, encumbrances, and back taxes.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Are mineral rights included?</summary>
+      <div class="a">
+        <p>Mineral rights are not included unless the specific listing page states otherwise. Most mineral rights on Taos County land were severed and retained by prior owners or the State of New Mexico decades ago, before our acquisition. This is standard practice for raw land in the Southwest.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What's the weather like up there?</summary>
+      <div class="a">
+        <p>Our parcels sit between roughly 7,000 and 8,100 feet of elevation &mdash; the Carson Estates side of the mesa around 7,000&ndash;7,200 feet, and the Tres Piedras parcels closer to 7,900&ndash;8,100. Summers are warm and dry &mdash; daytime highs in the 80s, nights cool enough for a sweater. Winters are cold but not punishing &mdash; lows in the teens, occasional snow that doesn't usually stick more than a few days on the mesa itself. Roughly 12 inches of precipitation a year, most of it during the late-summer monsoon. Sunshine ~300 days. The relevant Google search is <em>"Taos NM climate"</em> if you want the official numbers.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ZONING & BUILDING -->
+  <div class="faq-section" id="zoning">
+    <h2><span class="num">02</span>Zoning &amp; Building</h2>
+
+    <details class="qa">
+      <summary>Can I park an RV on the parcel?</summary>
+      <div class="a">
+        <p>In Taos County, yes &mdash; with limits. An RV can be used as a temporary residence on a parcel for up to <strong>180 days per year</strong> without a permit, provided you have legal waste disposal arranged. If you're building and need the RV as a temporary home during construction, the building permit allows continuous RV use until the home is complete. Confirm specifics with Taos County Planning &amp; Zoning before you tow anything up the mesa.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Am I obligated to start building right away?</summary>
+      <div class="a">
+        <p>No. You can hold a parcel for thirty years and never put a shovel in the ground. There are no Home Owner Associations on any of our parcels, no covenants requiring construction within any timeframe, and no penalty for sitting on the land.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Can I install a septic system on this lot?</summary>
+      <div class="a">
+        <p>Conventional septic typically requires <strong>0.75 acres</strong> in Taos County, so on smaller lots most builders use composting toilets, advanced treatment units, or holding tanks &mdash; all permitted by the state and a natural fit with off-grid living. Lot-combination and variances are also options. Confirm specifics with the NM Environment Department's Liquid Waste Program before building if conventional septic is non-negotiable.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What does "no covenants" mean exactly?</summary>
+      <div class="a">
+        <p>It means no privately-imposed restrictions on top of county zoning. There is no HOA telling you what color to paint the trim or how tall the fence can be. You're still bound by Taos County zoning and New Mexico state law &mdash; those apply to every parcel in the state &mdash; but there's no additional layer of community restrictions specific to the subdivision.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Has the parcel been surveyed or staked?</summary>
+      <div class="a">
+        <p>Not by us, no. Most Taos Mesa subdivisions were platted decades ago; survey pins and stakes from those plats may still exist on the corners but we don't guarantee it. The polygon boundary shown on our map is sourced from the Taos County Assessor's GIS records and is accurate enough for scouting and identification, not for siting a foundation. If you need a surveyed boundary &mdash; before building, fencing, or running a property line &mdash; hire a licensed New Mexico surveyor. We don't recommend specific surveyors; Google "Taos surveyor" and start calling.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Why don't you survey them yourselves?</summary>
+      <div class="a">
+        <p>For three reasons. First, our software gives us everything we need to write the listings accurately. Second, we don't know if a given buyer will want or need a survey. Third, if we paid $1,500 for a survey we'd add roughly that much to the price &mdash; so it's cheaper for the buyer to commission their own only if needed.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What's "West Rim MDWUA" and do I need to join?</summary>
+      <div class="a">
+        <p>The <strong>West Rim Mutual Domestic Water Users Association</strong> (West Rim MDWUA) is the member-owned water co-op that serves the mesa west of the Rio Grande Gorge. They operate a <strong>self-haul fill station</strong> at the intersection of <strong>US-64 and West Rim Road</strong>, where members back up a truck or trailer with a tank, swipe a key card, and fill from a deep well at a metered rate. Historically the price has been a few cents per gallon &mdash; check <a href="https://www.westrimwater.com/" target="_blank" rel="noopener">westrimwater.com</a> for current rates and membership terms.</p>
+        <p><strong>Why this matters for buyers:</strong> hauling water from West Rim into a private cistern is the standard, far-cheaper alternative to drilling a $20,000+ well on the mesa. Most off-grid mesa builds use the West Rim co-op as their primary water source &mdash; pair a metal-roof rain catchment system with cistern storage, and top up with hauled water during dry months. You don't <em>need</em> to be a member to live on the mesa, but if you intend to live there full-time without a private well, joining West Rim is the practical move. Eligibility is generally limited to property owners inside their service area, which covers most of the parcels we sell.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>How do I get electric?</summary>
+      <div class="a">
+        <p>Two options. <strong>Solar</strong> is the standard and what most mesa residents do &mdash; a small off-grid system (panels, batteries, inverter) for a single dwelling runs roughly $8,000&ndash;$20,000 installed, and the mesa's 300+ sunny days a year make it the obvious choice. <strong>Grid connection</strong> through Kit Carson Electric (the rural co-op) is straightforward where a power line is at the road; for mid-mesa parcels you may be quoted a per-pole extension cost that can run thousands per pole, which is why most builds go solar instead. Each listing notes which path is more practical for that lot.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- SCOUTING -->
+  <div class="faq-section" id="scouting">
+    <h2><span class="num">03</span>Scouting the Land</h2>
+
+    <details class="qa">
+      <summary>Can I walk the parcel before I buy?</summary>
+      <div class="a">
+        <p><strong>Yes &mdash; and we'd encourage it.</strong> Every parcel is on public roads or accessible via public easement. Coordinates and turn-by-turn directions are provided for any reservation in process; for browsing-stage scouting, the parcel page's interactive map will get you within a few feet. We're happy to meet you on the parcel if we're around. If you can't make it, we'll do a video tour on request.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Will you give me a tour?</summary>
+      <div class="a">
+        <p>If we're in town, yes. Most of the time we are. Email ahead so we can arrange it &mdash; some of the more remote mesa lots take an hour to reach by 4WD even from Taos.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What kind of vehicle do I need to reach the parcels?</summary>
+      <div class="a">
+        <p>Most of the platted subdivision roads on the mesa are unpaved &mdash; dirt and crushed-volcanic base, washboarded in places. In dry conditions they're passable by almost anything; in wet or snowy conditions they're not. <strong>The honest baseline is high (or at least high-ish) clearance.</strong> A low-slung sedan will scrape rocks and bottom out in ruts on most mesa lots, regardless of weather. A small SUV, pickup, or crossover with reasonable ground clearance handles all four seasons fine &mdash; the Subaru Outback is practically the mesa's official vehicle for a reason.</p>
+        <p>4WD is helpful when we're lucky enough to receive precipitation &mdash; meaning a few days a year when the roads turn to caliche mud after a hard rain, or stay snowed-in for a couple of mornings in February &mdash; but it's not a baseline requirement. High clearance is. If you only have one vehicle and it's low-slung, rent a Jeep for the scouting trip or borrow a friend's truck. The locals all drive high-clearance vehicles for a reason; it's not paranoia.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Is there an address I can punch into my GPS?</summary>
+      <div class="a">
+        <p>Generally no &mdash; raw land doesn't have street addresses. The lat/lng on each parcel page works in Google Maps, Apple Maps, and onX. We also recommend the <em>onX Hunt</em> app or <em>MapRight</em> for parcel-level navigation; both let you load APN/UPC numbers directly.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Can I camp on the parcel overnight to try it out?</summary>
+      <div class="a">
+        <p>No. We hate to say no to anything but this is a liability line we don't cross. After purchase, you can camp on your own land all you want. Beforehand &mdash; please scout during daylight, talk to neighbors if you see any, and stay at one of the campgrounds in the Carson National Forest if you want a feel for the area overnight.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- PURCHASING -->
+  <div class="faq-section" id="purchasing">
+    <h2><span class="num">04</span>Purchasing</h2>
+
+    <details class="qa">
+      <summary>Are you a real estate broker?</summary>
+      <div class="a">
+        <p>No. We are an independent owner-operator, not a brokerage. Every parcel listed here is owned by Taos Mesa Land. They are sold "for sale by owner." We do not represent third-party sellers or buyer-side clients, and there is no commission baked into the asking price.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Do I need an attorney or real-estate agent?</summary>
+      <div class="a">
+        <p>You don't need one for the legal mechanics &mdash; on a direct close we handle deed prep and county recording, and on a title-company close the title company does. That said, if you're not comfortable with real-estate documents without independent review, we'd never discourage you from hiring one. Plenty of fine NM real-estate attorneys in Taos and Santa Fe.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>How does the buying process actually work?</summary>
+      <div class="a">
+        <p>Three steps:</p>
+        <p><strong>1. Reserve.</strong> Click "Reserve" on a parcel and pay the $1,000 deposit through Stripe. We mark the parcel as reserved on the website within minutes. Refund terms are set out in the <a href="legal/reservation-agreement.html">Reservation Agreement</a>.</p>
+        <p><strong>2. Review and choose your closing.</strong> Within one business day we email you the seller's disclosure and a draft purchase agreement. You do your due diligence &mdash; every listing links the county's own record so you can verify everything independently &mdash; and choose either a <em>direct close</em> or a <em>title-company close</em> (see <a href="title-escrow.html">Closing, Explained</a>).</p>
+        <p><strong>3. Close.</strong> Direct close: you pay the balance by wire or card, we draft the deed and email it for your review, then sign, notarize, and record it with the county clerk &mdash; the recorded deed is mailed to you, typically 2&ndash;4 weeks all-in. Title-company close: you wire the balance to escrow, the title company searches the title, issues title insurance, records the deed, and only then releases funds to us &mdash; typically 30&ndash;45 days. Either way, the $1,000 deposit credits to the price.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Why is the deposit only $1,000? It seems low.</summary>
+      <div class="a">
+        <p>Because we'd rather have you reserve than walk away. $1,000 is enough to demonstrate seriousness and to compensate us for the time we'll spend preparing your closing, but low enough that the decision to click is not a financial leap. Most land sites either ask for the full price upfront (scary) or 10% of purchase (a meaningful amount). We thought a flat $1,000 was the right tradeoff for our parcel sizes.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Do I have to close through a title company?</summary>
+      <div class="a">
+        <p>No &mdash; and the honest fine print is that the choice isn't always available. A title company adds a neutral escrow (your money isn't released to us until the deed is recorded in your name) and <strong>title insurance</strong>, the strongest protection a land buyer can have. It also adds $500&ndash;$1,500 in buyer-paid fees and several weeks &mdash; on a $5,000 parcel, that's a big fraction of the land's price, which is why most buyers of our smaller parcels choose the direct close instead. And title insurers decide parcel-by-parcel what they'll write: many decline very low-priced rural subdivision lots as a matter of policy, so on some of our smaller New Mexico parcels a full insured close may simply not be on offer &mdash; where that's the case we'll tell you before you reserve, and an escrow-only closing (funds held by a neutral third party, no insurance policy) may be arrangeable instead. We convey by special warranty deed either way, never quitclaim: our affirmative, legally binding promise that the title is free of anything arising from our ownership, and that we'll defend against any such claim. (For the chain of title before us, the county record is linked on every listing &mdash; and the title-company close searches and insures the whole chain.) We recommend the title-company route above $10,000, or whenever you plan to build or borrow against the land soon. See <a href="title-escrow.html">Closing, Explained</a> for the full comparison.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Who pays for what at closing?</summary>
+      <div class="a">
+        <p><strong>Direct close &mdash; we pay:</strong> deed preparation, notarization, and county recording fees. <strong>You pay:</strong> the purchase price (less the $1,000 deposit credit) and your portion of pro-rated taxes (a few dollars to a few dozen). That's it &mdash; there are no other closing costs.</p>
+        <p><strong>Title-company close &mdash; you pay:</strong> the purchase price (less deposit credit), <em>plus</em> the title company's fees and the title insurance premium ($500&ndash;$1,500 typical), plus any optional services you commission &mdash; survey, perc test, environmental report, etc. <strong>We pay:</strong> only deed preparation and our portion of pro-rated taxes. The title company and its insurance are your option, at your expense.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>How long does closing take?</summary>
+      <div class="a">
+        <p>A direct close typically runs 2&ndash;4 weeks from payment to the recorded deed arriving in your mailbox &mdash; most of that is the county clerk's queue. A title-company close typically runs 30&ndash;45 days from opening escrow. Budget a couple of extra weeks on either if international mail or wires are involved.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Can I see the purchase agreement before reserving?</summary>
+      <div class="a">
+        <p>Yes. The <a href="legal/reservation-agreement.html">Reservation Agreement</a> &mdash; the document you accept when you click reserve &mdash; is published in full. We'll email you a draft Purchase Agreement within one business day of your reservation, before you pay anything further &mdash; it names the closing method you've chosen and, for a title-company close, the specific title company. Nothing is pay-then-discover.</p>
+    
+    </details>
+
+    <details class="qa">
+      <summary>I'm not a U.S. citizen. Can I still buy?</summary>
+      <div class="a">
+        <p>For the parcels we sell, almost certainly yes. Federal AFIDA (Agricultural Foreign Investment Disclosure Act) reporting only applies to <strong>foreign acquisitions of agricultural land totaling more than 10 acres</strong>, with the duty falling on the buyer rather than us as seller. Our parcels are all under 10 acres and aren't classified or used as agricultural, so AFIDA reporting doesn't apply.</p>
+        <p>New Mexico has considered legislation (most recently SB 123 / HB 725 in the 2025 session) that would restrict acquisition of <em>agricultural</em> land in the state by buyers from a federally-designated list of "foreign adversary" countries (China, Cuba, Iran, North Korea, Russia, Syria, Venezuela). As of mid-2026, no such New Mexico law has been enacted. Even if one eventually passes, the proposals target agricultural land specifically and would not reach our small Non-Residential mesa lots.</p>
+        <p>CFIUS (the federal foreign-investment review committee) has authority over real-estate purchases by foreign persons only when the parcel is near specific military installations, airports, or ports. The Taos Mesa is not within any CFIUS-listed proximity zone.</p>
+        <p>If you are a non-U.S. buyer from one of the seven listed countries, or you're buying a larger or agricultural parcel from us, run the transaction past an attorney before closing. For everyone else, the buying process works the same way it does for any U.S. buyer.</p>
+        <p>For what owning U.S. land does and doesn't do for immigration, and the taxes that apply while you hold it and when you eventually sell (property tax, FIRPTA, estate tax), see <a href="international-buyers.html">Buying From Abroad</a>.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- FINANCING -->
+  <div class="faq-section" id="financing">
+    <h2><span class="num">05</span>Financing</h2>
+
+    <details class="qa">
+      <summary>Do you offer owner financing?</summary>
+      <div class="a">
+        <p>Not at the moment. We may in the future for buyers who can put down a substantial portion of the purchase price (typically 30&ndash;50%) and want to pay the balance over 12&ndash;36 months. If that's you, send us a note &mdash; we'll talk. As a starting point, expect interest rates in line with current land-loan rates from rural credit unions.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Can I get a bank loan to buy land from you?</summary>
+      <div class="a">
+        <p>Yes &mdash; raw land loans are uncommon at conventional banks but standard at rural credit unions and specialized lenders. Two to consider for the Taos region are Kit Carson FCU and the Taos branch of First National 1870. Both will require an appraisal and a down payment of 30&ndash;50%. If your bank wants documents from us during their underwriting, we'll provide them.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Can I use a 1031 exchange?</summary>
+      <div class="a">
+        <p>Yes. Several of our buyers have used 1031 like-kind exchanges to defer capital gains. We're happy to coordinate with your qualified intermediary; closing documents can be issued in whatever entity name your QI directs (1031 buyers should elect the title-company close, which QIs typically require).</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- REFUNDS -->
+  <div class="faq-section" id="refunds">
+    <h2><span class="num">06</span>Refunds</h2>
+
+    <details class="qa">
+      <summary>If I reserve and change my mind, do I get my deposit back?</summary>
+      <div class="a">
+        <p><strong>Yes &mdash; with two windows.</strong></p>
+        <p><strong>For the first 48 hours after you reserve, the deposit is fully refundable for any reason at all.</strong> No questions, no friction, no follow-up call. Email us with "withdraw" in the subject line and we refund within ten business days. The 48-hour grace period exists so you can click <em>Reserve</em> without fear &mdash; if you sleep on it and have second thoughts, you're not on the hook.</p>
+        <p><strong>From hour 49 through day 30, the deposit is still refundable for-cause</strong> &mdash; meaning a real reason: a title problem, a material mistake on our listing, force majeure, or us going silent for five business days. (Full list in Section 4 of the <a href="legal/reservation-agreement.html">Reservation Agreement</a>.) After 48 hours we will have begun paying for title work on your behalf, so we ask that withdrawals be tied to a substantive reason.</p>
+        <p>If close hasn't happened by the end of the reservation period, the parties either close as planned or extend by mutual agreement.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What if I close on the property and then regret it?</summary>
+      <div class="a">
+        <p>Once the deed is recorded, the sale is final and the deposit is no longer refundable. This is true of every real-estate transaction, everywhere. The point of the thirty-day reservation window is to give you a real chance to walk the land, talk to the county, and sleep on it before that becomes the case. Use the window.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What if I find something wrong with the parcel during my due diligence?</summary>
+      <div class="a">
+        <p>First, what we mean by "due diligence": the 30-day reservation window is yours for checking the parcel out for yourself &mdash; walking or video-touring the land, reading the county's own records linked on the listing page, calling Taos County Planning &amp; Zoning, pricing out water and power &mdash; before you're committed to anything beyond the deposit.</p>
+        <p>If that checking turns something up: you back out and we refund you in full. If our description of the parcel turns out to be materially wrong &mdash; the acreage is off, there's a recorded easement we missed, the access road isn't actually public &mdash; the deposit is refunded regardless of where you are in the timeline. The full list of refund conditions is in Section 4 of the <a href="legal/reservation-agreement.html">Reservation Agreement</a>.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- ABOUT US -->
+  <div class="faq-section" id="about-us">
+    <h2><span class="num">07</span>About Us</h2>
+
+    <details class="qa">
+      <summary>How do I know this isn't a scam?</summary>
+      <div class="a">
+        <p>Reasonable question for any online land sale. The most concrete answer: <strong>you can verify everything that matters without trusting us at all.</strong> Every listing links the county government's own parcel record showing us as the owner of record &mdash; check it yourself, or call the county clerk directly. The reservation deposit goes through Stripe, so it's disputable through your card issuer if anything were wrong. And if you'd rather a neutral third party hold your money, ask about a title-company or escrow-only close: the balance goes from your bank to a licensed escrow account, and we only get paid after the deed is recorded in your name. (Availability varies by parcel &mdash; insurers and escrow agents decide what they'll take &mdash; but we'll pursue it with you wherever a company will accommodate it.)</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Why does the county website list a different owner?</summary>
+      <div class="a">
+        <p>Probably one of two things. First, county records lag &mdash; the Assessor and Treasurer often update ownership only annually, so a parcel we acquired six months ago may still show the prior owner. Second, we hold inventory in a limited liability company, and it's the LLC's legal name &mdash; not "Taos Mesa Land" &mdash; that may appear on the deed of record. Both are normal. The special warranty deed we sign guarantees the title against anything arising from our ownership, and a title-company close will confirm it independently if you choose one.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>Are you "investors" flipping this land for profit?</summary>
+      <div class="a">
+        <p>We acquire parcels at below-market prices &mdash; often at county land auctions, and otherwise from out-of-state owners or estates that want a fast, clean exit. These are parcels we have no use in keeping ourselves, so we resell them at retail. The margin is what funds the operation: walking parcels, photographing them, paying taxes, covering deed prep and recording at closing, and writing the kind of honest descriptions that this part of the industry mostly doesn't bother with. So yes, we're commercial. We just try to be transparent about it and to leave a buyer feeling like they got value, not snookered.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What if I want to sell my own land to you?</summary>
+      <div class="a">
+        <p>Send a note. We're always looking at parcels on the Taos Mesa, in Costilla County (CO), and elsewhere in northern New Mexico. We pay cash, close in two weeks, no commission. We won't be the highest offer you can get on the open market, but we'll be the cleanest one.</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary>What if you ever list the lot next to mine?</summary>
+      <div class="a">
+        <p>You hear about it first. If we ever come to own a parcel adjacent to one we've sold you, our policy is to offer it to you before it's listed publicly &mdash; a chance to expand your boundaries at the listing price, ahead of everyone else. It's a courtesy we extend to every past buyer, not a contractual right, and it costs you nothing. Just make sure we have a current email address for you.</p>
+      </div>
+    </details>
+  </div>
+
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="footer-mark">TaosMesa.land</div>
+      <p class="small" style="color:var(--cream-3);max-width:38ch;letter-spacing:0.02em;">Small parcels of northern New Mexico, sold one at a time.</p>
+    </div>
+    <div>
+      <h4>Parcels</h4>
+      <ul>
+        <li><a href="index.html#map-section">Map</a></li>
+        <li><a href="index.html#featured">Featured</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="legal/reservation-agreement.html">Reservation terms</a></li>
+        <li><a href="legal/sellers-disclosure.html">Seller's disclosure</a></li>
+        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="privacy-policy.html">Privacy policy</a></li>
+        <li><a href="terms-of-use.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© <span id="year"></span> Taos Mesa Land · Taos, New Mexico</span>
+    <span>taosmesa.land</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

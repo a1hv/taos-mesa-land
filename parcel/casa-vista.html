@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Vista — Taos Mesa Land</title>
+<meta name="description" content="Under contract — closing in progress — 5.0 acres in Taos County, NM.">
+<link rel="canonical" href="https://taosmesa.land/parcel/casa-vista.html">
+<meta property="og:title" content="Casa Vista — Taos Mesa Land">
+<meta property="og:description" content="Under contract — closing in progress">
+<meta property="og:image" content="https://taosmesa.land/images/mesa-1.jpg">
+<meta property="og:url" content="https://taosmesa.land/parcel/casa-vista.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Casa Vista",
+  "description": "Under contract — closing in progress",
+  "url": "https://taosmesa.land/parcel/casa-vista.html",
+  "image": "https://taosmesa.land/images/mesa-1.jpg",
+  "category": "Vacant land",
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Acreage",
+      "value": 5.0
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "County",
+      "value": "Taos County, NM"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Parcel ID",
+      "value": "1061153085423"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Coordinates",
+      "value": "36.47778402104307, -105.8166932114136"
+    }
+  ]
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+<link rel="stylesheet" href="../css/design.css">
+<link rel="stylesheet" href="../css/map.css">
+
+<style>
+.parcel-hero {
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-3);
+  padding: var(--s-9) 0 var(--s-7);
+}
+.parcel-hero__inner {
+  width: 100%; max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+.parcel-hero .crumb {
+  font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--bronze); margin-bottom: var(--s-3);
+}
+.parcel-hero .crumb a { color: var(--bronze); border: 0; }
+.parcel-hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  margin: 0 auto var(--s-3);
+  max-width: 18ch;
+  text-transform: uppercase;
+}
+.parcel-hero p {
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 auto;
+  max-width: 50ch;
+}
+
+.parcel-body { padding: var(--s-9) 0 var(--s-7); }
+.parcel-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: var(--s-8);
+}
+@media (max-width: 880px) {
+  .parcel-grid { grid-template-columns: 1fr; gap: var(--s-6); }
+}
+
+.specs-card {
+  background: var(--bone-2);
+  border: 1px solid var(--bone-3);
+  padding: var(--s-6);
+  position: sticky;
+  top: 96px;
+}
+.specs-price {
+  font-family: var(--serif);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: var(--s-2);
+}
+.specs-status {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  background: var(--sage);
+  color: var(--bone);
+  margin-bottom: var(--s-5);
+}
+.specs-status.reserved { background: var(--terracotta); }
+.specs-status.sold { background: var(--ink); }
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--s-4) 0;
+}
+.specs-table tr { border-bottom: 1px solid var(--bone-3); }
+.specs-table tr:last-child { border-bottom: 0; }
+.specs-table th, .specs-table td { padding: 10px 0; text-align: left; vertical-align: top; }
+.specs-table th {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-3); width: 40%;
+}
+.specs-table td { font-family: var(--serif); font-size: 17px; }
+
+.cta-stack { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-5); }
+.cta-stack .btn { justify-content: center; padding: 16px 24px; }
+
+.deposit-note {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: var(--s-3);
+  line-height: 1.5;
+}
+.deposit-note a { color: var(--ink-2); }
+
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: var(--s-6);
+  aspect-ratio: 16/9;
+}
+.gallery > div {
+  background-size: cover;
+  background-position: center;
+  background-color: var(--bone-3);
+}
+.gallery > div:nth-child(1) { grid-row: 1/3; }
+@media (max-width: 600px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery > div:nth-child(1) { grid-row: auto; grid-column: 1/3; }
+}
+
+.prose {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.prose p { margin: 0 0 var(--s-4); }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: var(--s-7) 0 var(--s-3);
+}
+
+#inquiry {
+  background: var(--bone-2);
+  border-top: 1px solid var(--bone-3);
+  padding: var(--s-9) 0;
+}
+.inquiry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--s-8);
+  align-items: start;
+}
+@media (max-width: 880px) { .inquiry-grid { grid-template-columns: 1fr; gap: var(--s-5); } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html" class="nav-back" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 13 4 8 9 3"/><line x1="4" y1="8" x2="14" y2="8"/></svg>Back</a>
+      <a href="../index.html">Map</a>
+      <a href="../how-it-works.html">How It Works</a>
+      <a href="../about.html">About Us</a>
+    </nav>
+    <a href="../index.html" class="brand" aria-label="Taos Mesa Land — home">
+      <span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="../contact.html" class="btn btn-sage" style="padding:10px 22px;">Inquire</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="parcel-hero">
+  <div class="parcel-hero__inner">
+    <div class="crumb"><a href="../index.html">Parcels</a> &nbsp;/&nbsp; Taos County, NM</div>
+    <h1>Casa Vista</h1>
+    <p>Under contract — closing in progress</p>
+  </div>
+</section>
+
+<section class="parcel-body">
+  <div class="container">
+    <div class="parcel-grid">
+
+      <div>
+        <div class="gallery">
+          <div style="background-image:url('../images/mesa-1.jpg')"></div>
+          <div style="background-image:url('../images/mesa-2.jpg')"></div>
+          <div style="background-image:url('../images/mesa-3.jpg')"></div>
+          <div style="background-image:url('../images/mesa-2.jpg')"></div>
+          <div style="background-image:url('../images/mesa-3.jpg')"></div>
+        </div>
+
+        <div class="section-label">About this parcel</div>
+        <div class="prose">
+          <p>A 5-acre parcel on the Carson Estates side of the mesa, currently under contract and closing. Flat, buildable high-desert ground at roughly 7,200 feet, reached by platted subdivision road, with unobstructed mountain views east across the mesa. It went under contract through exactly the process described on our How It Works page — reservation, due diligence, purchase agreement, recorded deed. Listed here pending close; inquire if you'd like to be notified should it return to market or when a similar parcel is listed.</p>
+        </div>
+
+        <div class="section-label">On the map</div>
+        <div class="inset-map-wrapper" style="position:relative;">
+          <div id="inset-map" class="inset-map"></div>
+          <div class="map-controls" role="group" aria-label="Basemap selector"
+               style="top:12px;right:12px;">
+            <button data-basemap="satellite" class="active">Satellite</button>
+            <button data-basemap="topo">Topo</button>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:8px;">
+          Approximate parcel boundary shown. Zoom in past street level to load neighboring parcels from the Taos County Assessor. Confirmed for UPC <code>1061153085423</code>.
+          <a href="http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1061153085423" target="_blank" rel="noopener">View official assessor record →</a>
+        </p>
+      </div>
+
+      <aside>
+        <div class="specs-card">
+          <div class="eyebrow mb-3">Taos County, NM</div>
+          <div class="specs-price">Price on inquiry</div>
+          <span class="specs-status reserved">Pending</span>
+
+          <table class="specs-table">
+            <tr><th>Acres</th><td>5.0</td></tr>
+            <tr><th>Elevation</th><td>7,200 ft</td></tr>
+            <tr><th>Access</th><td>Platted subdivision road; high-clearance vehicle recommended</td></tr>
+            <tr><th>Utilities</th><td>Off-grid &mdash; solar + rain catchment/cistern typical here</td></tr>
+            <tr><th>Zoning</th><td>County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction</td></tr>
+            <tr><th>UPC</th><td style="font-family:var(--mono);font-size:13px;">1061153085423</td></tr>
+          </table>
+
+          <div class="cta-stack">
+            <button class="btn btn-block" disabled style="opacity:0.55;cursor:not-allowed;">Pending</button>
+            <a href="#inquiry" class="btn btn-ghost btn-block">Inquire about this parcel</a>
+          </div>
+
+          <p class="deposit-note">
+            Reserving costs $1,000 and takes the parcel off the market for 30 days while you do your due diligence and choose a closing method. <strong>Refundable in full for the first 48 hours, no questions asked.</strong> Refundable for-cause through the reservation period. Credited to closing if you proceed.
+            <a href="../legal/reservation-agreement.html">Read the reservation terms →</a>
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<section id="inquiry">
+  <div class="container">
+    <div class="inquiry-grid">
+      <div>
+        <div class="eyebrow mb-3">Questions?</div>
+        <h2>Ask anything about Casa Vista.</h2>
+        <p class="lede">Not sure about access in winter? Wondering about water? Want to know if there's anything we don't love about this lot? Send a note &mdash; we read every one and reply within a day.</p>
+      </div>
+      <form id="inquiry-form"
+            name="parcel-inquiry"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/api/inquiry">
+        <input type="hidden" name="form-name" value="parcel-inquiry">
+        <input type="hidden" name="parcel" value="">
+        <p style="display:none;"><label>Don't fill this: <input name="bot-field"></label></p>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="field">
+          <label for="message">Your question</label>
+          <textarea id="message" name="message" required placeholder="What would you like to know?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="footer-mark">TaosMesa.land</div>
+      <p class="small" style="color:var(--cream-3);max-width:38ch;letter-spacing:0.02em;">Small parcels of northern New Mexico, sold one at a time.</p>
+    </div>
+    <div>
+      <h4>Parcels</h4>
+      <ul>
+        <li><a href="../index.html#map-section">Map</a></li>
+        <li><a href="../index.html#featured">Featured</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../how-it-works.html">How It Works</a></li>
+        <li><a href="../how-it-works.html#faq">FAQ</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="../legal/reservation-agreement.html">Reservation terms</a></li>
+        <li><a href="../legal/sellers-disclosure.html">Seller's disclosure</a></li>
+        <li><a href="../title-escrow.html">Closing, explained</a></li>
+        <li><a href="../privacy-policy.html">Privacy policy</a></li>
+        <li><a href="../terms-of-use.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© <span id="year"></span> Taos Mesa Land · Taos, New Mexico</span>
+    <span>taosmesa.land</span>
+  </div>
+</footer>
+
+<!-- Inline parcel data so map works over file:// -->
+<script id="tml-data" type="application/json">{
+  "schema": "taosmesa-land-listings",
+  "version": 1,
+  "generated": "2026-07-06",
+  "site": {
+    "brand": "Taos Mesa Land",
+    "domain": "taosmesa.land",
+    "tagline": "Small parcels of northern New Mexico, sold one at a time.",
+    "contact_email": "hello@taosmesa.land",
+    "phone": ""
+  },
+  "parcels": [
+    {
+      "slug": "tres-piedras-unit-4-block-3-lot-a",
+      "upc": "1054162448471",
+      "title": "Tres Piedras, Block 3 Lot A",
+      "tagline": "A half-acre lot at the north end of the mesa",
+      "description": "A half-acre building lot in Tres Piedras Unit 4, on the northern reach of the Taos Mesa. Sage and chamisa, open horizons in every direction, and the snow-capped Sangre de Cristos on the eastern skyline. Off-grid, no covenants, no HOA. Access via the platted subdivision road. Suitable for a small build, an off-grid retreat, or simply holding a piece of this part of New Mexico.",
+      "county": "Taos County",
+      "state": "New Mexico",
+      "state_abbr": "NM",
+      "city": "Tres Piedras",
+      "acres": 0.516,
+      "elevation_ft": 7900,
+      "access": "Platted subdivision road; high-clearance vehicle recommended year-round, 4WD useful in wet weather",
+      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
+      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
+      "subdistrict": "615",
+      "reference": "Lot A, Block 3, Tres Piedras Estates Unit 4 — Twp 27N Rge 9E Sec 1",
+      "land_value_assessed": 636,
+      "price": 5000,
+      "deposit": 1000,
+      "currency": "USD",
+      "status": "available",
+      "photos": [
+        "images/mesa-1.jpg",
+        "images/mesa-2.jpg",
+        "images/mesa-3.jpg"
+      ],
+      "stripe_payment_link": "",
+      "lat": 36.60892398338181,
+      "lon": -105.9317319098498,
+      "rings": [
+        [
+          [
+            36.6090385162222,
+            -105.931542450595
+          ],
+          [
+            36.6086811967617,
+            -105.931543918554
+          ],
+          [
+            36.6086813990631,
+            -105.931600066375
+          ],
+          [
+            36.6086833266998,
+            -105.932135454299
+          ],
+          [
+            36.6089526438293,
+            -105.932134611789
+          ],
+          [
+            36.6090424702751,
+            -105.932134330355
+          ],
+          [
+            36.6090407083889,
+            -105.931598918027
+          ],
+          [
+            36.6090405339863,
+            -105.931544442148
+          ],
+          [
+            36.6090405223695,
+            -105.931542455761
+          ],
+          [
+            36.6090385162222,
+            -105.931542450595
+          ]
+        ]
+      ],
+      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1054162448471",
+      "acct": "63592"
+    },
+    {
+      "slug": "tres-piedras-estates-unit-2-block-117-lot-c",
+      "upc": "1056166152034",
+      "title": "Tres Piedras Estates, Block 117 Lot C",
+      "tagline": "A half-acre on the high mesa, open and quiet",
+      "description": "A half-acre lot in Tres Piedras Estates Unit 2, in the rolling high country north of the main mesa. Open sage, big sky, and the kind of silence that's rare anywhere else in the contiguous United States. Off-grid, no covenants, no HOA. Build small, build smart, or just sit on it.",
+      "county": "Taos County",
+      "state": "New Mexico",
+      "state_abbr": "NM",
+      "city": "Tres Piedras",
+      "acres": 0.5,
+      "elevation_ft": 8100,
+      "access": "Platted subdivision road; high-clearance vehicle recommended year-round, 4WD useful in wet weather",
+      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
+      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
+      "subdistrict": "615",
+      "reference": "Lot C, Block 117, Tres Piedras Estates Unit 2 — Twp 28N Rge 10E Sec 17",
+      "land_value_assessed": 636,
+      "price": 5000,
+      "deposit": 1000,
+      "currency": "USD",
+      "status": "available",
+      "photos": [
+        "images/mesa-2.jpg",
+        "images/mesa-1.jpg",
+        "images/mesa-3.jpg"
+      ],
+      "stripe_payment_link": "",
+      "lat": 36.65528472334285,
+      "lon": -105.90548922115434,
+      "rings": [
+        [
+          [
+            36.65538494789,
+            -105.9052014832
+          ],
+          [
+            36.6550578575956,
+            -105.905203178825
+          ],
+          [
+            36.6550592615008,
+            -105.905623977517
+          ],
+          [
+            36.6550597937808,
+            -105.905783493239
+          ],
+          [
+            36.6553843787393,
+            -105.905781812339
+          ],
+          [
+            36.655411259036,
+            -105.905781673665
+          ],
+          [
+            36.6554107372234,
+            -105.905624532924
+          ],
+          [
+            36.6554093264298,
+            -105.90520135548
+          ],
+          [
+            36.65538494789,
+            -105.9052014832
+          ]
+        ]
+      ],
+      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1056166152034",
+      "acct": "63143"
+    },
+    {
+      "slug": "carson-estates-unit-1-block-64-lot-j",
+      "upc": "1062153235364",
+      "title": "Carson Estates, Block 64 Lot J",
+      "tagline": "A quarter-acre near Carson, in the southern mesa",
+      "description": "A quarter-acre lot in Carson Estates Unit 1, in the southern reach of the Taos Mesa near the village of Carson. Small but real: a place to put a tiny cabin or yurt, or to hold as a foothold in northern New Mexico. Sage and chamisa, open sky, gentle topography. Off-grid; no covenants.",
+      "county": "Taos County",
+      "state": "New Mexico",
+      "state_abbr": "NM",
+      "city": "Carson",
+      "acres": 0.252,
+      "elevation_ft": 7050,
+      "access": "Platted subdivision road; high-clearance vehicle recommended year-round",
+      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
+      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
+      "subdistrict": "633",
+      "reference": "Lot J, Block 64, Carson Estates Unit 1",
+      "land_value_assessed": 636,
+      "price": 5000,
+      "deposit": 1000,
+      "currency": "USD",
+      "status": "available",
+      "photos": [
+        "images/mesa-3.jpg",
+        "images/mesa-1.jpg",
+        "images/mesa-2.jpg"
+      ],
+      "stripe_payment_link": "",
+      "lat": 36.476178765385406,
+      "lon": -105.79346644171925,
+      "rings": [
+        [
+          [
+            36.4761891776683,
+            -105.79310505212
+          ],
+          [
+            36.476085342421,
+            -105.793105690661
+          ],
+          [
+            36.4760876839678,
+            -105.793625528897
+          ],
+          [
+            36.476087981414,
+            -105.793691763806
+          ],
+          [
+            36.4760879848276,
+            -105.793692656539
+          ],
+          [
+            36.4761920778119,
+            -105.79369201169
+          ],
+          [
+            36.4762625110586,
+            -105.793691579797
+          ],
+          [
+            36.4762625082594,
+            -105.793690847754
+          ],
+          [
+            36.4762622046011,
+            -105.7936260523
+          ],
+          [
+            36.4762597695415,
+            -105.793104623228
+          ],
+          [
+            36.4761891776683,
+            -105.79310505212
+          ]
+        ]
+      ],
+      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1062153235364",
+      "acct": "5247"
+    },
+    {
+      "slug": "costilla-71205760",
+      "upc": "71205760",
+      "title": "Costilla County, Parcel 71205760",
+      "tagline": "Two and a half acres in southern Colorado, near the New Mexico line",
+      "description": "A two-and-a-half-acre parcel in Costilla County, Colorado, in the heart of the San Luis Valley near the village of San Luis &mdash; roughly midway between Taos and Great Sand Dunes National Park. The Sangre de Cristo Mountains rise to the east; the San Luis Valley stretches south and west. Off-grid, raw land, with a long horizon and the same high-desert vegetation as our Taos parcels. The exact platted boundary is shown on the map below, straight from the county's GIS records.",
+      "county": "Costilla County",
+      "state": "Colorado",
+      "state_abbr": "CO",
+      "city": "San Luis area",
+      "acres": 2.52,
+      "elevation_ft": 7600,
+      "access": "Platted subdivision road; high-clearance vehicle recommended; access details verified at closing",
+      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical for the region. Confirm Costilla County wastewater regulations for your intended use.",
+      "zoning": "Costilla County agricultural — confirm specifics with county",
+      "subdistrict": "Wild Horse Mesa",
+      "reference": "Wild Horse Mesa, Section B1, Block 19A, Lot 22 — Parcel 71205760, Costilla County, CO",
+      "land_value_assessed": null,
+      "price": 15000,
+      "deposit": 1000,
+      "currency": "USD",
+      "status": "available",
+      "photos": [
+        "images/mesa-1.jpg",
+        "images/mesa-3.jpg",
+        "images/mesa-2.jpg"
+      ],
+      "stripe_payment_link": "",
+      "lat": 37.1176659,
+      "lon": -105.490086,
+      "rings": [
+        [
+          [
+            37.1178836388882,
+            -105.488814166323
+          ],
+          [
+            37.1172307661476,
+            -105.490536678324
+          ],
+          [
+            37.1173229594708,
+            -105.490585112391
+          ],
+          [
+            37.1175230490327,
+            -105.49069931759
+          ],
+          [
+            37.1176893650138,
+            -105.490806621321
+          ],
+          [
+            37.1183458323994,
+            -105.489074314999
+          ],
+          [
+            37.1178836388882,
+            -105.488814166323
+          ]
+        ]
+      ],
+      "assessor_link": "https://qpublic.schneidercorp.com/Application.aspx?AppID=1149&LayerID=27090&PageTypeID=4&KeyValue=71205760"
+    },
+    {
+      "slug": "mesa-verdolaga",
+      "upc": "1061153501423",
+      "title": "Mesa Verdolaga",
+      "tagline": "Sold this spring — kept here so you can see what moves",
+      "description": "A 7.3-acre parcel west of Tres Piedras Road that sold this spring to an out-of-state buyer after a standard title-company closing. Level sage-and-chamisa mesa with long views toward the Sangre de Cristos to the east and Tres Orejas to the south — representative of the mid-size parcels we carry. We keep sold listings visible so you can see the range of land we offer and how it moves; if you'd like first word when a comparable parcel comes up, use the inquiry form.",
+      "county": "Taos County",
+      "state": "New Mexico",
+      "state_abbr": "NM",
+      "city": "La Jolla",
+      "acres": 7.3,
+      "elevation_ft": 7200,
+      "access": "Platted subdivision road; high-clearance vehicle recommended",
+      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical here",
+      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
+      "subdistrict": "633",
+      "land_value_assessed": 17250,
+      "price": 0,
+      "deposit": 1000,
+      "currency": "USD",
+      "status": "sold",
+      "photos": [
+        "images/mesa-1.jpg",
+        "images/mesa-2.jpg",
+        "images/mesa-3.jpg"
+      ],
+      "stripe_payment_link": "",
+      "lat": 36.47775083596041,
+      "lon": -105.80229438032546,
+      "rings": [
+        [
+          [
+            36.477042647403,
+            -105.801471432217
+          ],
+          [
+            36.4768893794026,
+            -105.801472453848
+          ],
+          [
+            36.476891999638,
+            -105.802030379275
+          ],
+          [
+            36.4768926283599,
+            -105.8021642721
+          ],
+          [
+            36.4768955973127,
+            -105.802797349411
+          ],
+          [
+            36.4768973993456,
+            -105.803181940963
+          ],
+          [
+            36.4770375610172,
+            -105.803181035881
+          ],
+          [
+            36.4772000603779,
+            -105.803179986932
+          ],
+          [
+            36.4773623803862,
+            -105.803178937888
+          ],
+          [
+            36.4775298869244,
+            -105.803177855713
+          ],
+          [
+            36.4776793627105,
+            -105.803176890436
+          ],
+          [
+            36.4778553488394,
+            -105.803175753982
+          ],
+          [
+            36.478023282544,
+            -105.803174669329
+          ],
+          [
+            36.4781903186202,
+            -105.803173588705
+          ],
+          [
+            36.478345518053,
+            -105.80317258719
+          ],
+          [
+            36.4785114032649,
+            -105.803171515389
+          ],
+          [
+            36.4786539242951,
+            -105.803170594461
+          ],
+          [
+            36.478652095417,
+            -105.802780299549
+          ],
+          [
+            36.4786491500982,
+            -105.802152354705
+          ],
+          [
+            36.4786485087558,
+            -105.802015826339
+          ],
+          [
+            36.4786459018249,
+            -105.801460749611
+          ],
+          [
+            36.4785143505879,
+            -105.801461626072
+          ],
+          [
+            36.4783491856036,
+            -105.801462726382
+          ],
+          [
+            36.4781956607882,
+            -105.801463749556
+          ],
+          [
+            36.4780283292605,
+            -105.801464864568
+          ],
+          [
+            36.4778605029601,
+            -105.801465983538
+          ],
+          [
+            36.47768389425,
+            -105.801467159809
+          ],
+          [
+            36.4775363463156,
+            -105.801468142927
+          ],
+          [
+            36.4773665760648,
+            -105.801469274191
+          ],
+          [
+            36.4772040669481,
+            -105.801470356905
+          ],
+          [
+            36.477042647403,
+            -105.801471432217
+          ]
+        ]
+      ],
+      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1061153501423",
+      "acct": "85845"
+    },
+    {
+      "slug": "casa-vista",
+      "upc": "1061153085423",
+      "title": "Casa Vista",
+      "tagline": "Under contract — closing in progress",
+      "description": "A 5-acre parcel on the Carson Estates side of the mesa, currently under contract and closing. Flat, buildable high-desert ground at roughly 7,200 feet, reached by platted subdivision road, with unobstructed mountain views east across the mesa. It went under contract through exactly the process described on our How It Works page — reservation, due diligence, purchase agreement, recorded deed. Listed here pending close; inquire if you'd like to be notified should it return to market or when a similar parcel is listed.",
+      "county": "Taos County",
+      "state": "New Mexico",
+      "state_abbr": "NM",
+      "city": "",
+      "acres": 5.0,
+      "elevation_ft": 7200,
+      "access": "Platted subdivision road; high-clearance vehicle recommended",
+      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical here",
+      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
+      "subdistrict": "633",
+      "land_value_assessed": 8751,
+      "price": 0,
+      "deposit": 1000,
+      "currency": "USD",
+      "status": "reserved",
+      "photos": [
+        "images/mesa-1.jpg",
+        "images/mesa-2.jpg",
+        "images/mesa-3.jpg"
+      ],
+      "stripe_payment_link": "",
+      "lat": 36.47778402104307,
+      "lon": -105.8166932114136,
+      "rings": [
+        [
+          [
+            36.4787129426657,
+            -105.815914723859
+          ],
+          [
+            36.477348159414,
+            -105.815923316734
+          ],
+          [
+            36.4771882120345,
+            -105.815924323733
+          ],
+          [
+            36.4770186594074,
+            -105.81592539099
+          ],
+          [
+            36.4769564154882,
+            -105.815925782768
+          ],
+          [
+            36.4769590555453,
+            -105.816502804462
+          ],
+          [
+            36.4769617127039,
+            -105.817084315597
+          ],
+          [
+            36.4770169234839,
+            -105.817083969444
+          ],
+          [
+            36.4771871151036,
+            -105.817082900041
+          ],
+          [
+            36.4773468462144,
+            -105.817081896626
+          ],
+          [
+            36.4774946631436,
+            -105.817080968403
+          ],
+          [
+            36.4776589003647,
+            -105.817079936561
+          ],
+          [
+            36.4778285458229,
+            -105.817078870164
+          ],
+          [
+            36.4779961391926,
+            -105.817077817405
+          ],
+          [
+            36.4781596977806,
+            -105.81707679043
+          ],
+          [
+            36.4783274722874,
+            -105.817075736647
+          ],
+          [
+            36.4784980829395,
+            -105.817074664848
+          ],
+          [
+            36.4786580870865,
+            -105.817073659852
+          ],
+          [
+            36.4787182410588,
+            -105.817073281711
+          ],
+          [
+            36.4787156275013,
+            -105.816501565552
+          ],
+          [
+            36.4787129426657,
+            -105.815914723859
+          ]
+        ]
+      ],
+      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1061153085423",
+      "acct": "82819"
+    },
+    {
+      "slug": "tierra-de-chamisa",
+      "upc": "1061153187031",
+      "title": "Tierra de Chamisa",
+      "tagline": "Under contract — pending close",
+      "description": "A 5-acre parcel near the southern reach of the mesa, named for the chamisa that dominates the ground cover here, currently under contract and pending close. Gently rolling terrain at roughly 7,200 feet with open sightlines south and east toward the mountains, on a platted subdivision road. Like every parcel we sell, it's conveyed by recorded special warranty deed — with a full title-company close available at the buyer's option. Inquire if you'd like first word on comparable parcels in this part of the mesa.",
+      "county": "Taos County",
+      "state": "New Mexico",
+      "state_abbr": "NM",
+      "city": "",
+      "acres": 5.0,
+      "elevation_ft": 7200,
+      "access": "Platted subdivision road; high-clearance vehicle recommended",
+      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical here",
+      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
+      "subdistrict": "633",
+      "land_value_assessed": 8751,
+      "price": 0,
+      "deposit": 1000,
+      "currency": "USD",
+      "status": "reserved",
+      "photos": [
+        "images/mesa-1.jpg",
+        "images/mesa-2.jpg",
+        "images/mesa-3.jpg"
+      ],
+      "stripe_payment_link": "",
+      "lat": 36.4669470489393,
+      "lon": -105.81307601826356,
+      "rings": [
+        [
+          [
+            36.4661848041959,
+            -105.812518366738
+          ],
+          [
+            36.4661804425434,
+            -105.812518223875
+          ],
+          [
+            36.4661806608899,
+            -105.812564023982
+          ],
+          [
+            36.4661816249727,
+            -105.8127666165
+          ],
+          [
+            36.4661826527261,
+            -105.812982506764
+          ],
+          [
+            36.4661836183434,
+            -105.813185466385
+          ],
+          [
+            36.4661846289143,
+            -105.813398098625
+          ],
+          [
+            36.4661856849291,
+            -105.813620058703
+          ],
+          [
+            36.4661859543779,
+            -105.81367674762
+          ],
+          [
+            36.4661895881801,
+            -105.813676741762
+          ],
+          [
+            36.466586041593,
+            -105.813674235573
+          ],
+          [
+            36.4667096157642,
+            -105.81367345381
+          ],
+          [
+            36.4668438243912,
+            -105.813672605753
+          ],
+          [
+            36.4670145344269,
+            -105.813671526356
+          ],
+          [
+            36.4671782221149,
+            -105.813670491884
+          ],
+          [
+            36.4673439537737,
+            -105.813669443718
+          ],
+          [
+            36.4675168168228,
+            -105.813668351115
+          ],
+          [
+            36.4676854729463,
+            -105.813667284311
+          ],
+          [
+            36.4678482449689,
+            -105.813666254938
+          ],
+          [
+            36.467943388177,
+            -105.813665653664
+          ],
+          [
+            36.4679412525044,
+            -105.813201311846
+          ],
+          [
+            36.4679406382479,
+            -105.813067728764
+          ],
+          [
+            36.4679380577673,
+            -105.81250725562
+          ],
+          [
+            36.4678492447771,
+            -105.812507818275
+          ],
+          [
+            36.4676863664361,
+            -105.812508850667
+          ],
+          [
+            36.4675182348499,
+            -105.812509915917
+          ],
+          [
+            36.467345952219,
+            -105.812511007831
+          ],
+          [
+            36.4671795077164,
+            -105.812512062469
+          ],
+          [
+            36.4670161508053,
+            -105.812513097518
+          ],
+          [
+            36.4668456606966,
+            -105.812514178219
+          ],
+          [
+            36.4667085213126,
+            -105.812515048088
+          ],
+          [
+            36.4665884484171,
+            -105.812515808669
+          ],
+          [
+            36.4661848041959,
+            -105.812518366738
+          ]
+        ]
+      ],
+      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1061153187031",
+      "acct": "82885"
+    }
+  ]
+}</script>
+<script>
+  // Parse inline JSON if present. We detect "is the JSON inlined?" by checking
+  // whether the script tag's contents start with `{` — robust against the build
+  // script's string-replacement of any sentinel value.
+  try {
+    const el = document.getElementById('tml-data');
+    const txt = el && el.textContent && el.textContent.trim();
+    if (txt && txt.charAt(0) === '{') {
+      window.TML_DATA = JSON.parse(txt);
+    }
+  } catch (e) { console.error('Inline data parse error:', e); }
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../js/site.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  TML.loadData().then((data) => {
+    const parcel = data.parcels.find((p) => p.slug === 'casa-vista');
+    if (!parcel) return;
+    TML.initInsetMap(parcel);
+    TML.setupInquiryForm(parcel);
+  });
+</script>
+
+</body>
+</html>

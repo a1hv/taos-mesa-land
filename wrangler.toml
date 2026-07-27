@@ -1,0 +1,8 @@
+# Cloudflare Pages project config — needed only for the form-handling
+# email binding. See README "Forms on Cloudflare Pages".
+name = "taosmesa-land"
+pages_build_output_dir = "."
+
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "alhv@pm.me"   # must be verified in Email Routing
