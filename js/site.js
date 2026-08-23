@@ -22,6 +22,15 @@
       + '&searchterm=' + num + '&select=' + num + '&selectyr=' + num;
   };
 
+  // Costilla County (CO) equivalents. The county's assessor runs on Tyler
+  // Technologies' eTax portal, which deep-links straight to an account by
+  // its account number (e.g. "R033050") — no owner/UPC number-crunching
+  // needed. Their GIS, unlike Taos's, doesn't support deep-linking to a
+  // single parcel, so the ArcGIS link just opens the county's parcel search.
+  const costillaAcctToAssessorUrl = (acct) =>
+    'https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=' + encodeURIComponent(acct);
+  const COSTILLA_ARCGIS_URL = 'https://experience.arcgis.com/experience/b53923ff848b41ddb1cde5b8bb9c1b80/page/Parcel';
+
     const fmtMoney = (n) => (Number(n) > 0)
     ? '$' + Number(n).toLocaleString('en-US')
     : 'Price on inquiry';
@@ -136,11 +145,12 @@
         `<span style="color:var(--terracotta);text-transform:uppercase;letter-spacing:0.16em;font-size:10px;">${p.status === 'reserved' ? 'pending' : p.status}</span> · `;
       const upc = String(p.upc || '');
       const isTaos = /^\d{13}$/.test(upc);
+      const isCostilla = p.state_abbr === 'CO';
       const coordsStr = (p.lat != null && p.lon != null)
         ? `${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}` : '';
       const stateAbbr = p.state_abbr || (p.state || '').split(' ').map(w => w[0]).join('').toUpperCase();
-      const arcgisHref = isTaos ? upcToArcgisUrl(upc) : '';
-      const assessorHref = (isTaos && p.acct) ? acctToAssessorUrl(p.acct) : '';
+      const arcgisHref = isTaos ? upcToArcgisUrl(upc) : (isCostilla ? COSTILLA_ARCGIS_URL : '');
+      const assessorHref = isTaos ? (p.acct ? acctToAssessorUrl(p.acct) : '') : (isCostilla ? (p.assessor_link || '') : '');
       const monoStyle = 'font-family:var(--mono);font-size:11px;';
 
       const popupHtml = `
@@ -166,7 +176,7 @@
       if (p.rings && p.rings.length) {
         const ring = p.rings[0];
         const color = p.status === 'reserved' ? '#B8542F' :
-                      p.status === 'sold'     ? '#221C16' : '#6E7B5C';
+                      p.status === 'sold'     ? '#221C16' : '#8C6A3A';
         const baseStyle = {
           color, weight: 2, fillColor: color, fillOpacity: 0.18,
           interactive: true,
@@ -253,6 +263,33 @@
   // since that's the only public ArcGIS service we wire here).
   const NEIGHBOR_MIN_ZOOM = 15;
   const TAOS_LAYER = 'https://services1.arcgis.com/XSUObhM9CdLiddkA/arcgis/rest/services/Taos_County_Online_Assessor_Data/FeatureServer/1/query';
+  const COSTILLA_LAYER = 'https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPolygon_CostillaCO/FeatureServer/0/query';
+
+  // Costilla's service doesn't publish a trustworthy acreage attribute (its
+  // Total_Area field is unpopulated and Shape__Area is stored in Web Mercator
+  // square meters, which overstates true ground area away from the equator).
+  // We ask for geometry in true WGS84 (outSR=4326) and compute acreage
+  // ourselves from the actual ring coordinates, projected equirectangularly
+  // around the ring's mean latitude — accurate to a percent or two for
+  // parcels this small, and immune to the Web Mercator distortion.
+  function polygonAcresFromLatLngs(latlngs) {
+    const ring = (Array.isArray(latlngs) && Array.isArray(latlngs[0])) ? latlngs[0] : latlngs;
+    if (!ring || ring.length < 3) return null;
+    const lat0 = ring.reduce((s, p) => s + p.lat, 0) / ring.length;
+    const R = 6371000, rad = Math.PI / 180;
+    const xy = ring.map((p) => [
+      p.lng * rad * Math.cos(lat0 * rad) * R,
+      p.lat * rad * R,
+    ]);
+    let A = 0;
+    for (let i = 0; i < xy.length - 1; i++) {
+      A += xy[i][0] * xy[i + 1][1] - xy[i + 1][0] * xy[i][1];
+    }
+    // Close the ring if the last point doesn't repeat the first.
+    const [x0, y0] = xy[0], [xn, yn] = xy[xy.length - 1];
+    if (x0 !== xn || y0 !== yn) A += xn * y0 - x0 * yn;
+    return Math.abs(A) / 2 / 4046.8564224;
+  }
 
   function initInsetMap(parcel) {
     const el = document.getElementById('inset-map');
@@ -349,8 +386,9 @@
       const centroidLon = parcel.lon;
       const coordsStr = (centroidLat != null && centroidLon != null)
         ? `${(+centroidLat).toFixed(5)}, ${(+centroidLon).toFixed(5)}` : '—';
-      const arcgisHref = /^\d{13}$/.test(upc) ? upcToArcgisUrl(upc) : '';
-      const assessorHref = (parcel.acct ? acctToAssessorUrl(parcel.acct) : '');
+      const isCostillaParcel = parcel.state_abbr === 'CO';
+      const arcgisHref = /^\d{13}$/.test(upc) ? upcToArcgisUrl(upc) : (isCostillaParcel ? COSTILLA_ARCGIS_URL : '');
+      const assessorHref = parcel.acct ? acctToAssessorUrl(parcel.acct) : (isCostillaParcel ? (parcel.assessor_link || '') : '');
       const googleMapsHref = (centroidLat != null && centroidLon != null)
         ? `https://www.google.com/maps/?q=${centroidLat},${centroidLon}` : '#';
 
@@ -378,10 +416,13 @@
       map.fitBounds(b, { padding: [30, 30], maxZoom: 16 });
     }
 
-    // ---- Neighbor overlay (Taos County only) ----
-    // Only run for parcels in Taos County (UPC is the 13-digit assessor key).
+    // ---- Neighbor overlay (Taos County + Costilla County) ----
+    // Taos's UPC is a 13-digit numeric assessor key; Costilla parcels are
+    // identified by state_abbr since their parcel numbers are shorter and
+    // not reliably distinguishable by digit count alone.
     const isTaos = /^\d{13}$/.test(String(parcel.upc || ''));
-    if (!isTaos) return;
+    const isCostilla = !isTaos && parcel.state_abbr === 'CO';
+    if (!isTaos && !isCostilla) return;
 
     const neighborLayer = L.layerGroup().addTo(map);
     const seenNeighbors = new Set([String(parcel.upc)]);
@@ -401,24 +442,98 @@
         xmax: b.getEast(), ymax: b.getNorth(),
         spatialReference: { wkid: 4326 }
       };
+      const token = ++fetchToken;
+
+      if (isTaos) {
+        const params = new URLSearchParams({
+          geometry: JSON.stringify(bbox),
+          geometryType: 'esriGeometryEnvelope',
+          spatialRel: 'esriSpatialRelIntersects',
+          outFields: 'UPC,NAME,acres,OwnerNum',
+          outSR: '4326', f: 'geojson', returnGeometry: 'true', resultRecordCount: '300'
+        });
+        fetch(TAOS_LAYER + '?' + params.toString())
+          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+          .then((data) => {
+            if (token !== fetchToken) return;
+            const feats = (data && data.features) || [];
+            feats.forEach((f) => {
+              const props = f.properties || {};
+              const upc = String(props.UPC || '');
+              if (!upc || seenNeighbors.has(upc)) return;
+              seenNeighbors.add(upc);
+              const layer = L.geoJSON(f, {
+                style: {
+                  color: '#847866', weight: 1.1, opacity: 0.55,
+                  fillColor: '#847866', fillOpacity: 0.04, interactive: true,
+                  dashArray: '3 2'
+                },
+                onEachFeature: (feat, lyr) => {
+                  const owner = (props.NAME || '(unknown owner)').toString();
+                  const acres = (props.acres != null && !isNaN(props.acres))
+                    ? (+props.acres).toFixed(2) + ' ac' : '—';
+                  // (Address/city deliberately omitted — we don't surface neighbors'
+                  // street addresses on parcel pages.)
+
+                  // Compute centroid from this feature's geometry for the
+                  // "copy / view in Google Maps" coord link.
+                  let centroidLat = null, centroidLon = null;
+                  try {
+                    const bounds = lyr.getBounds();
+                    const c = bounds.getCenter();
+                    centroidLat = c.lat; centroidLon = c.lng;
+                  } catch (_) {}
+
+                  const arcgisHref = upcToArcgisUrl(upc);
+                  const ownerNum = props.OwnerNum;
+                  const assessorHref = ownerNum ? acctToAssessorUrl(ownerNum) : '';
+                  const coordsStr = (centroidLat != null) ? `${centroidLat.toFixed(5)}, ${centroidLon.toFixed(5)}` : '—';
+                  const googleMapsHref = (centroidLat != null) ? `https://www.google.com/maps/?q=${centroidLat},${centroidLon}` : '#';
+
+                  const monoStyle = 'font-family:var(--mono);font-size:11px;';
+                  lyr.bindPopup(
+                    `<div class="popup-card"><div class="popup-card__body">
+                      <div class="popup-card__county">Neighboring parcel</div>
+                      <div style="font-size:13px;color:var(--ink);margin-bottom:6px;line-height:1.3;">${owner}</div>
+                      <div class="popup-card__row"><span>Acres</span><span>${acres}</span></div>
+                      <div class="popup-card__row"><span>UPC</span><span class="copyable" data-copy="${upc}" title="Click to copy" style="${monoStyle}">${upc}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>
+                      ${centroidLat != null ? `<div class="popup-card__row"><span>Coords</span><span class="copyable" data-copy="${coordsStr}" title="Click to copy" style="${monoStyle}">${coordsStr}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
+                      <div class="actions">
+                        ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">Assessor ↗</a>` : ''}
+                        <a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">ArcGIS ↗</a>
+                      </div>
+                    </div></div>`,
+                    { maxWidth: 320 }
+                  );
+                  lyr.on('mouseover', () => lyr.setStyle({ weight: 2, opacity: 0.9, fillOpacity: 0.12, dashArray: null }));
+                  lyr.on('mouseout',  () => lyr.setStyle({ weight: 1.1, opacity: 0.55, fillOpacity: 0.04, dashArray: '3 2' }));
+                }
+              });
+              neighborLayer.addLayer(layer);
+            });
+          })
+          .catch(() => { /* swallow — silently degrade */ });
+        return;
+      }
+
+      // ---- Costilla County ----
       const params = new URLSearchParams({
         geometry: JSON.stringify(bbox),
         geometryType: 'esriGeometryEnvelope',
         spatialRel: 'esriSpatialRelIntersects',
-        outFields: 'UPC,NAME,acres,OwnerNum',
+        outFields: 'ParcelNum,Owner_Name,Account_Number',
         outSR: '4326', f: 'geojson', returnGeometry: 'true', resultRecordCount: '300'
       });
-      const token = ++fetchToken;
-      fetch(TAOS_LAYER + '?' + params.toString())
+      fetch(COSTILLA_LAYER + '?' + params.toString())
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((data) => {
           if (token !== fetchToken) return;
           const feats = (data && data.features) || [];
           feats.forEach((f) => {
             const props = f.properties || {};
-            const upc = String(props.UPC || '');
-            if (!upc || seenNeighbors.has(upc)) return;
-            seenNeighbors.add(upc);
+            const parcelNum = String(props.ParcelNum || '');
+            if (!parcelNum || seenNeighbors.has(parcelNum)) return;
+            seenNeighbors.add(parcelNum);
             const layer = L.geoJSON(f, {
               style: {
                 color: '#847866', weight: 1.1, opacity: 0.55,
@@ -426,26 +541,20 @@
                 dashArray: '3 2'
               },
               onEachFeature: (feat, lyr) => {
-                const owner = (props.NAME || '(unknown owner)').toString();
-                const acres = (props.acres != null && !isNaN(props.acres))
-                  ? (+props.acres).toFixed(2) + ' ac' : '—';
-                // (Address/city deliberately omitted — we don't surface neighbors'
-                // street addresses on parcel pages.)
+                const owner = (props.Owner_Name || '(unknown owner)').toString();
+                let acresVal = null;
+                try { acresVal = polygonAcresFromLatLngs(lyr.getLatLngs()); } catch (_) {}
+                const acres = (acresVal != null) ? acresVal.toFixed(2) + ' ac' : '—';
 
-                // Compute centroid from this feature's geometry for the
-                // "copy / view in Google Maps" coord link.
                 let centroidLat = null, centroidLon = null;
                 try {
-                  const bounds = lyr.getBounds();
-                  const c = bounds.getCenter();
+                  const c = lyr.getBounds().getCenter();
                   centroidLat = c.lat; centroidLon = c.lng;
                 } catch (_) {}
 
-                const arcgisHref = upcToArcgisUrl(upc);
-                const ownerNum = props.OwnerNum;
-                const assessorHref = ownerNum ? acctToAssessorUrl(ownerNum) : '';
+                const acct = props.Account_Number;
+                const assessorHref = acct ? costillaAcctToAssessorUrl(acct) : '';
                 const coordsStr = (centroidLat != null) ? `${centroidLat.toFixed(5)}, ${centroidLon.toFixed(5)}` : '—';
-                const googleMapsHref = (centroidLat != null) ? `https://www.google.com/maps/?q=${centroidLat},${centroidLon}` : '#';
 
                 const monoStyle = 'font-family:var(--mono);font-size:11px;';
                 lyr.bindPopup(
@@ -453,11 +562,11 @@
                     <div class="popup-card__county">Neighboring parcel</div>
                     <div style="font-size:13px;color:var(--ink);margin-bottom:6px;line-height:1.3;">${owner}</div>
                     <div class="popup-card__row"><span>Acres</span><span>${acres}</span></div>
-                    <div class="popup-card__row"><span>UPC</span><span class="copyable" data-copy="${upc}" title="Click to copy" style="${monoStyle}">${upc}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>
+                    <div class="popup-card__row"><span>Parcel</span><span class="copyable" data-copy="${parcelNum}" title="Click to copy" style="${monoStyle}">${parcelNum}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>
                     ${centroidLat != null ? `<div class="popup-card__row"><span>Coords</span><span class="copyable" data-copy="${coordsStr}" title="Click to copy" style="${monoStyle}">${coordsStr}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
                     <div class="actions">
                       ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">Assessor ↗</a>` : ''}
-                      <a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">ArcGIS ↗</a>
+                      <a class="pill-arcgis" href="${COSTILLA_ARCGIS_URL}" target="_blank" rel="noopener">ArcGIS ↗</a>
                     </div>
                   </div></div>`,
                   { maxWidth: 320 }
