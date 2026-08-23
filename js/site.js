@@ -22,14 +22,21 @@
       + '&searchterm=' + num + '&select=' + num + '&selectyr=' + num;
   };
 
-  // Costilla County (CO) equivalents. The county's assessor runs on Tyler
+  // Costilla County (CO) equivalent. The county's assessor runs on Tyler
   // Technologies' eTax portal, which deep-links straight to an account by
   // its account number (e.g. "R033050") — no owner/UPC number-crunching
-  // needed. Their GIS, unlike Taos's, doesn't support deep-linking to a
-  // single parcel, so the ArcGIS link just opens the county's parcel search.
+  // needed.
+  //
+  // There's deliberately no Costilla ArcGIS link here (Taos has one via
+  // upcToArcgisUrl). The county's GIS — experience.arcgis.com/experience/
+  // b53923ff848b41ddb1cde5b8bb9c1b80 — is broken on both its current pages:
+  // the legacy Experience Builder app traps visitors behind a disclaimer
+  // modal with no close button (confirmed: zero clickable elements inside
+  // it besides the link out), and the "New Portico Experience" it points
+  // to (portico.sidwellco.com/portal/apps/experiencebuilder/...) 500s with
+  // an ArcGIS Web Adaptor error. Revisit if the county ever fixes it.
   const costillaAcctToAssessorUrl = (acct) =>
     'https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=' + encodeURIComponent(acct);
-  const COSTILLA_ARCGIS_URL = 'https://experience.arcgis.com/experience/b53923ff848b41ddb1cde5b8bb9c1b80/page/Parcel';
 
     const fmtMoney = (n) => (Number(n) > 0)
     ? '$' + Number(n).toLocaleString('en-US')
@@ -59,8 +66,11 @@
       center: [36.475, -105.81],
       zoom: 12,
       scrollWheelZoom: false,  // off until user clicks in; prevents scroll-jacking
-      zoomControl: true,
+      zoomControl: false,  // default top-left control disabled; added bottom-right below
     });
+    // Zoom control on the right, stacked above the distance scale (added
+    // further down) rather than Leaflet's default top-left placement.
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     // Delegated copy handler. Catches both legacy .pill-copy buttons and the
     // newer in-row .copyable spans (click the value text itself to copy).
@@ -149,7 +159,10 @@
       const coordsStr = (p.lat != null && p.lon != null)
         ? `${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}` : '';
       const stateAbbr = p.state_abbr || (p.state || '').split(' ').map(w => w[0]).join('').toUpperCase();
-      const arcgisHref = isTaos ? upcToArcgisUrl(upc) : (isCostilla ? COSTILLA_ARCGIS_URL : '');
+      // No ArcGIS link for Costilla — the county's Experience Builder app is
+      // broken (legacy page traps visitors behind an unclosable disclaimer
+      // modal; its "new experience" replacement 500s). Assessor link only.
+      const arcgisHref = isTaos ? upcToArcgisUrl(upc) : '';
       const assessorHref = isTaos ? (p.acct ? acctToAssessorUrl(p.acct) : '') : (isCostilla ? (p.assessor_link || '') : '');
       const monoStyle = 'font-family:var(--mono);font-size:11px;';
 
@@ -387,7 +400,8 @@
       const coordsStr = (centroidLat != null && centroidLon != null)
         ? `${(+centroidLat).toFixed(5)}, ${(+centroidLon).toFixed(5)}` : '—';
       const isCostillaParcel = parcel.state_abbr === 'CO';
-      const arcgisHref = /^\d{13}$/.test(upc) ? upcToArcgisUrl(upc) : (isCostillaParcel ? COSTILLA_ARCGIS_URL : '');
+      // No ArcGIS link for Costilla — see note above.
+      const arcgisHref = /^\d{13}$/.test(upc) ? upcToArcgisUrl(upc) : '';
       const assessorHref = parcel.acct ? acctToAssessorUrl(parcel.acct) : (isCostillaParcel ? (parcel.assessor_link || '') : '');
       const googleMapsHref = (centroidLat != null && centroidLon != null)
         ? `https://www.google.com/maps/?q=${centroidLat},${centroidLon}` : '#';
@@ -566,7 +580,6 @@
                     ${centroidLat != null ? `<div class="popup-card__row"><span>Coords</span><span class="copyable" data-copy="${coordsStr}" title="Click to copy" style="${monoStyle}">${coordsStr}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
                     <div class="actions">
                       ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">Assessor ↗</a>` : ''}
-                      <a class="pill-arcgis" href="${COSTILLA_ARCGIS_URL}" target="_blank" rel="noopener">ArcGIS ↗</a>
                     </div>
                   </div></div>`,
                   { maxWidth: 320 }
