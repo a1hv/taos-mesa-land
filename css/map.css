@@ -210,6 +210,13 @@
 }
 .leaflet-control-attribution a { color: var(--ink-2) !important; }
 
+/* Push the home map's top-right Leaflet corner (the distance scale lives
+   there now) down below the Satellite/Topo toggle, which is a plain
+   absolutely-positioned div outside Leaflet's own control stack. */
+#map .leaflet-top.leaflet-right {
+  top: 56px;
+}
+
 /* Leaflet distance scale — on-palette */
 .leaflet-control-scale-line {
   background: rgba(241, 234, 217, 0.85) !important;
