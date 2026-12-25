@@ -15,7 +15,11 @@ a { color: #6E5128; }
 <body>
 <main>
 <h1>That page isn’t here.</h1>
-<p>It may have moved, or the parcel may be gone. <a href="/">See the parcels</a>.</p>
+<p>It may have moved, or the parcel may be gone. <a id="home" href="/">See the parcels</a>.</p>
 </main>
+<script>
+// While the site is at its GitHub address, it sits in a folder, so the link needs the folder name.
+if (location.hostname.endsWith(".github.io")) document.getElementById("home").href = "/" + location.pathname.split("/")[1] + "/";
+</script>
 </body>
 </html>
