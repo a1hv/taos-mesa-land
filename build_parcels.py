@@ -173,6 +173,7 @@ def parcel_page(p, data, photos):
         "GALLERY": gallery(p, photos), "KNOW": esc(p["know"]), "DESCRIPTION": esc(p["description"]),
         "REFERENCE": esc(p["reference"]), "ACCESS": esc(p["access"]), "UTILITIES": esc(p["utilities"]),
         "ZONING": esc(p["zoning"]), "RULES": esc(p["rules"]),
+        "TITLE_NOTE": esc(p["title_note"]),
     }
     out = read("parcel/_template.html")
     for key, value in values.items():

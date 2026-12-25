@@ -86,7 +86,8 @@
       "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1054162448471",
       "acct": "63592",
       "know": "At 0.516 acre, this lot is under the 0.75 acre New Mexico normally requires for a conventional septic system. Before you reserve, ask the New Mexico Environment Department what it would allow here, and ask Taos County what you can build.",
-      "rules": "No HOA that we know of. Check the recorded plat for covenants."
+      "rules": "No HOA that we know of. Check the recorded plat for covenants.",
+      "title_note": "A local title company told us it won’t insure our Taos County lots, so plan on buying without title insurance. Two of our three Taos County lots came from a state sale for unpaid taxes, and a former owner has two years from the sale to challenge it, on limited grounds. Before we take reservations, this listing will say whether this is one of them and when that period ends."
     },
     {
       "slug": "tres-piedras-estates-unit-2-block-117-lot-c",
@@ -158,7 +159,8 @@
       "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1056166152034",
       "acct": "63143",
       "know": "At 0.5 acre, this lot is under the 0.75 acre New Mexico normally requires for a conventional septic system. Before you reserve, ask the New Mexico Environment Department what it would allow here, and ask Taos County what you can build.",
-      "rules": "No HOA that we know of. Check the recorded plat for covenants."
+      "rules": "No HOA that we know of. Check the recorded plat for covenants.",
+      "title_note": "A local title company told us it won’t insure our Taos County lots, so plan on buying without title insurance. Two of our three Taos County lots came from a state sale for unpaid taxes, and a former owner has two years from the sale to challenge it, on limited grounds. Before we take reservations, this listing will say whether this is one of them and when that period ends."
     },
     {
       "slug": "carson-estates-unit-1-block-64-lot-j",
@@ -238,7 +240,8 @@
       "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1062153235364",
       "acct": "5247",
       "know": "At 0.252 acre, this lot is under the 0.75 acre New Mexico normally requires for a conventional septic system. Before you reserve, ask the New Mexico Environment Department what it would allow here, and ask Taos County what you can build.",
-      "rules": "No HOA that we know of. Check the recorded plat for covenants."
+      "rules": "No HOA that we know of. Check the recorded plat for covenants.",
+      "title_note": "A local title company told us it won’t insure our Taos County lots, so plan on buying without title insurance. Two of our three Taos County lots came from a state sale for unpaid taxes, and a former owner has two years from the sale to challenge it, on limited grounds. Before we take reservations, this listing will say whether this is one of them and when that period ends."
     },
     {
       "slug": "costilla-71205760",
@@ -301,7 +304,8 @@
       ],
       "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R032811",
       "know": "Colorado limits rain collection to 110 gallons from a home’s roof, unless the home has or qualifies for a well permit. Costilla County requires a permitted well or cistern before it issues some permits, and a septic permit for a home of at least 600 square feet.",
-      "rules": "No HOA that we know of. Check the recorded plat for covenants."
+      "rules": "No HOA that we know of. Check the recorded plat for covenants.",
+      "title_note": "We haven’t asked a Colorado title company yet whether it would insure this parcel."
     },
     {
       "slug": "costilla-71208160",
@@ -381,7 +385,8 @@
       "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R033050",
       "know": "Colorado limits rain collection to 110 gallons from a home’s roof, unless the home has or qualifies for a well permit. Costilla County requires a permitted well or cistern before it issues some permits, and a septic permit for a home of at least 600 square feet.",
       "rules": "No HOA that we know of. Check the recorded plat for covenants.",
-      "notice": "This parcel is shown for information only. We’re confirming who owns it. It isn’t offered for sale here and can’t be reserved."
+      "notice": "This parcel is shown for information only. We’re confirming who owns it. It isn’t offered for sale here and can’t be reserved.",
+      "title_note": "We’re confirming who owns this parcel."
     }
   ]
 }
