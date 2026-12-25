@@ -1,0 +1,83 @@
+{
+  "images/area/taos-plateau.jpg": {
+    "caption": "Taos Plateau, Rio Grande del Norte National Monument, New Mexico",
+    "author": "Ellis Margolis, U.S. Geological Survey",
+    "source": "https://www.usgs.gov/media/images/sagebrush-taos-plateau",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 693,
+    "height": 520
+  },
+  "images/area/san-antonio-mountain.jpg": {
+    "caption": "San Antonio Mountain, New Mexico",
+    "author": "Christine Chan, U.S. Geological Survey",
+    "source": "https://www.usgs.gov/media/images/san-antonio-mountain-nm",
+    "license": "Public domain (work of the U.S. government)",
+    "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "width": 1400,
+    "height": 789
+  },
+  "images/area/sunshine-valley.jpg": {
+    "caption": "Sunshine Valley and the Rio Grande Gorge, New Mexico",
+    "author": "Kenzie Turner, U.S. Geological Survey",
+    "source": "https://www.usgs.gov/media/images/sunshine-valley-new-mexico",
+    "license": "Public domain (work of the U.S. government)",
+    "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "width": 1527,
+    "height": 505
+  },
+  "images/area/ute-mountain-summer.jpg": {
+    "caption": "Ute Mountain in summer, New Mexico",
+    "author": "Bob Wick, Bureau of Land Management",
+    "source": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Grande_del_Norte_National_Monument_(15800785130).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 1182,
+    "height": 789
+  },
+  "images/area/ute-mountain-winter.jpg": {
+    "caption": "Ute Mountain in winter, New Mexico",
+    "author": "Bob Wick, Bureau of Land Management",
+    "source": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Grande_del_Norte_NM_(9421989961).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 1182,
+    "height": 789
+  },
+  "images/area/rio-grande-gorge.jpg": {
+    "caption": "Rio Grande Gorge and the Sangre de Cristo Mountains, New Mexico",
+    "author": "David Herrera",
+    "source": "https://commons.wikimedia.org/wiki/File:Rio_Grande_Gorge_and_Sangre_de_Cristos.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "width": 1051,
+    "height": 789
+  },
+  "images/area/near-jaroso.jpg": {
+    "caption": "County road at Jaroso, Colorado",
+    "author": "Jeffrey Beall",
+    "source": "https://commons.wikimedia.org/wiki/File:Jaroso,_Colorado.JPG",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 1515,
+    "height": 789
+  },
+  "images/area/san-luis-hills.jpg": {
+    "caption": "San Luis Hills, Colorado, with Blanca Peak behind",
+    "author": "Jeffrey Beall",
+    "source": "https://commons.wikimedia.org/wiki/File:Sierro_del_Ojito.JPG",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 1467,
+    "height": 789
+  },
+  "images/area/rio-grande-blanca-peak.jpg": {
+    "caption": "The Rio Grande and Blanca Peak, San Luis Valley, Colorado",
+    "author": "Benjamin Drenth, U.S. Geological Survey",
+    "source": "https://www.usgs.gov/media/images/rio-grande-san-luis-hills-and-blanca-peak-san-luis-basin",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 1051,
+    "height": 765
+  }
+}

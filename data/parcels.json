@@ -1,41 +1,40 @@
 {
   "schema": "taosmesa-land-listings",
-  "version": 1,
+  "version": 2,
   "generated": "2026-08-23",
   "site": {
     "brand": "Taos Mesa Land",
     "domain": "taosmesa.land",
-    "tagline": "Small parcels of northern New Mexico, sold one at a time.",
     "contact_email": "hello@taosmesa.land",
-    "phone": ""
+    "seller": "[Seller’s legal name, exactly as on the recorded deed]",
+    "seller_note": "One place to change. Put a person's name, or a company's name and state of formation. The build script copies it to every page.",
+    "reservations_open": false,
+    "reservations_note": "Set to true only after a lawyer approves the two legal pages, the seller name is filled in, and each parcel for sale has a Stripe link."
   },
   "parcels": [
     {
       "slug": "tres-piedras-unit-4-block-3-lot-a",
       "upc": "1054162448471",
       "title": "Tres Piedras, Block 3 Lot A",
-      "tagline": "A half-acre lot at the north end of the mesa",
-      "description": "A half-acre building lot in Tres Piedras Unit 4, on the northern reach of the Taos Mesa. Sage and chamisa, open horizons in every direction, and the snow-capped Sangre de Cristos on the eastern skyline. Off-grid, no covenants, no HOA. Access via the platted subdivision road. Suitable for a small build, an off-grid retreat, or simply holding a piece of this part of New Mexico.",
+      "tagline": "Half an acre at the north end of the mesa",
+      "description": "A half-acre lot in Tres Piedras Estates Unit 4, on the northern part of the Taos Mesa. The area is open sagebrush and chamisa at about 7,900 feet, with the Sangre de Cristo Mountains to the east.",
       "county": "Taos County",
       "state": "New Mexico",
       "state_abbr": "NM",
       "city": "Tres Piedras",
       "acres": 0.516,
       "elevation_ft": 7900,
-      "access": "Platted subdivision road; high-clearance vehicle recommended year-round, 4WD useful in wet weather",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
-      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
-      "subdistrict": "615",
-      "reference": "Lot A, Block 3, Tres Piedras Estates Unit 4 — Twp 27N Rge 9E Sec 1",
-      "land_value_assessed": 636,
+      "access": "Platted subdivision road, unpaved. High-clearance vehicle recommended; four-wheel drive helps in wet weather.",
+      "utilities": "None on the lot. Plan on solar power and hauled water stored in a cistern.",
+      "zoning": "County Rural Area, the county’s default zone. Confirm your plans with the Planning Department, 575-737-6440.",
+      "reference": "Lot A, Block 3, Tres Piedras Estates Unit 4, Twp 27N Rge 9E Sec 1",
       "price": 5000,
       "deposit": 1000,
-      "currency": "USD",
       "status": "available",
       "photos": [
-        "images/mesa-1.jpg",
-        "images/mesa-2.jpg",
-        "images/mesa-3.jpg"
+        "images/area/ute-mountain-winter.jpg",
+        "images/area/taos-plateau.jpg",
+        "images/area/san-antonio-mountain.jpg"
       ],
       "stripe_payment_link": "",
       "lat": 36.60892398338181,
@@ -85,34 +84,33 @@
         ]
       ],
       "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1054162448471",
-      "acct": "63592"
+      "acct": "63592",
+      "know": "At 0.516 acre, this lot is under the 0.75 acre New Mexico normally requires for a conventional septic system. Before you reserve, ask the New Mexico Environment Department what it would allow here, and ask Taos County what you can build.",
+      "rules": "No HOA that we know of. Check the recorded plat for covenants."
     },
     {
       "slug": "tres-piedras-estates-unit-2-block-117-lot-c",
       "upc": "1056166152034",
       "title": "Tres Piedras Estates, Block 117 Lot C",
-      "tagline": "A half-acre on the high mesa, open and quiet",
-      "description": "A half-acre lot in Tres Piedras Estates Unit 2, in the rolling high country north of the main mesa. Open sage, big sky, and the kind of silence that's rare anywhere else in the contiguous United States. Off-grid, no covenants, no HOA. Build small, build smart, or just sit on it.",
+      "tagline": "Half an acre in high, open country",
+      "description": "A half-acre lot in Tres Piedras Estates Unit 2, in rolling country at about 8,100 feet. The area is open sagebrush.",
       "county": "Taos County",
       "state": "New Mexico",
       "state_abbr": "NM",
       "city": "Tres Piedras",
       "acres": 0.5,
       "elevation_ft": 8100,
-      "access": "Platted subdivision road; high-clearance vehicle recommended year-round, 4WD useful in wet weather",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
-      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
-      "subdistrict": "615",
-      "reference": "Lot C, Block 117, Tres Piedras Estates Unit 2 — Twp 28N Rge 10E Sec 17",
-      "land_value_assessed": 636,
+      "access": "Platted subdivision road, unpaved. High-clearance vehicle recommended; four-wheel drive helps in wet weather.",
+      "utilities": "None on the lot. Plan on solar power and hauled water stored in a cistern.",
+      "zoning": "County Rural Area, the county’s default zone. Confirm your plans with the Planning Department, 575-737-6440.",
+      "reference": "Lot C, Block 117, Tres Piedras Estates Unit 2, Twp 28N Rge 10E Sec 17",
       "price": 5000,
       "deposit": 1000,
-      "currency": "USD",
       "status": "available",
       "photos": [
-        "images/mesa-2.jpg",
-        "images/mesa-1.jpg",
-        "images/mesa-3.jpg"
+        "images/area/ute-mountain-summer.jpg",
+        "images/area/san-antonio-mountain.jpg",
+        "images/area/sunshine-valley.jpg"
       ],
       "stripe_payment_link": "",
       "lat": 36.65528472334285,
@@ -158,34 +156,33 @@
         ]
       ],
       "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1056166152034",
-      "acct": "63143"
+      "acct": "63143",
+      "know": "At 0.5 acre, this lot is under the 0.75 acre New Mexico normally requires for a conventional septic system. Before you reserve, ask the New Mexico Environment Department what it would allow here, and ask Taos County what you can build.",
+      "rules": "No HOA that we know of. Check the recorded plat for covenants."
     },
     {
       "slug": "carson-estates-unit-1-block-64-lot-j",
       "upc": "1062153235364",
       "title": "Carson Estates, Block 64 Lot J",
-      "tagline": "A quarter-acre near Carson, in the southern mesa",
-      "description": "A quarter-acre lot in Carson Estates Unit 1, in the southern reach of the Taos Mesa near the village of Carson. Small but real: a place to put a tiny cabin or yurt, or to hold as a foothold in northern New Mexico. Sage and chamisa, open sky, gentle topography. Off-grid; no covenants.",
+      "tagline": "A quarter acre near Carson",
+      "description": "A quarter-acre lot in Carson Estates Unit 1, on the southern part of the mesa near the village of Carson. The area is fairly level sagebrush and chamisa at about 7,050 feet.",
       "county": "Taos County",
       "state": "New Mexico",
       "state_abbr": "NM",
       "city": "Carson",
       "acres": 0.252,
       "elevation_ft": 7050,
-      "access": "Platted subdivision road; high-clearance vehicle recommended year-round",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
-      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
-      "subdistrict": "633",
+      "access": "Platted subdivision road, unpaved. High-clearance vehicle recommended.",
+      "utilities": "None on the lot. Plan on solar power and hauled water stored in a cistern.",
+      "zoning": "County Rural Area, the county’s default zone. Confirm your plans with the Planning Department, 575-737-6440.",
       "reference": "Lot J, Block 64, Carson Estates Unit 1",
-      "land_value_assessed": 636,
       "price": 5000,
       "deposit": 1000,
-      "currency": "USD",
       "status": "available",
       "photos": [
-        "images/mesa-3.jpg",
-        "images/mesa-1.jpg",
-        "images/mesa-2.jpg"
+        "images/area/rio-grande-gorge.jpg",
+        "images/area/sunshine-valley.jpg",
+        "images/area/taos-plateau.jpg"
       ],
       "stripe_payment_link": "",
       "lat": 36.476178765385406,
@@ -239,34 +236,33 @@
         ]
       ],
       "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1062153235364",
-      "acct": "5247"
+      "acct": "5247",
+      "know": "At 0.252 acre, this lot is under the 0.75 acre New Mexico normally requires for a conventional septic system. Before you reserve, ask the New Mexico Environment Department what it would allow here, and ask Taos County what you can build.",
+      "rules": "No HOA that we know of. Check the recorded plat for covenants."
     },
     {
       "slug": "costilla-71205760",
       "upc": "71205760",
       "title": "Costilla County, Parcel 71205760",
-      "tagline": "Two and a half acres in southern Colorado, near the New Mexico line",
-      "description": "A two-and-a-half-acre parcel in Costilla County, Colorado, in the heart of the San Luis Valley near the village of San Luis &mdash; roughly midway between Taos and Great Sand Dunes National Park. The Sangre de Cristo Mountains rise to the east; the San Luis Valley stretches south and west. Off-grid, raw land, with a long horizon and the same high-desert vegetation as our Taos parcels. The exact platted boundary is shown on the map below, straight from the county's GIS records.",
+      "tagline": "Two and a half acres in southern Colorado",
+      "description": "A 2.52-acre parcel in the Wild Horse Mesa subdivision of Costilla County, Colorado. It’s in the San Luis Valley southwest of the town of San Luis, between Taos and Great Sand Dunes National Park, at about 7,600 feet.",
       "county": "Costilla County",
       "state": "Colorado",
       "state_abbr": "CO",
       "city": "San Luis area",
       "acres": 2.52,
       "elevation_ft": 7600,
-      "access": "Platted subdivision road; high-clearance vehicle recommended; access details verified at closing",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical for the region. Confirm Costilla County wastewater regulations for your intended use.",
-      "zoning": "Costilla County agricultural — confirm specifics with county",
-      "subdistrict": "Wild Horse Mesa",
-      "reference": "Wild Horse Mesa, Section B1, Block 19A, Lot 22 — Parcel 71205760, Costilla County, CO",
-      "land_value_assessed": null,
+      "access": "Platted subdivision road. High-clearance vehicle recommended. Confirm legal access with the county.",
+      "utilities": "None on the lot. Ask the county what it requires for water and septic.",
+      "zoning": "Ask Costilla County for the exact zone. Its code classes most subdivisions of small lots as Estate Residential.",
+      "reference": "Wild Horse Mesa, Section B1, Block 19A, Lot 22, Parcel 71205760, Costilla County, CO",
       "price": 15000,
       "deposit": 1000,
-      "currency": "USD",
       "status": "available",
       "photos": [
-        "images/mesa-1.jpg",
-        "images/mesa-3.jpg",
-        "images/mesa-2.jpg"
+        "images/area/san-luis-hills.jpg",
+        "images/area/near-jaroso.jpg",
+        "images/area/rio-grande-blanca-peak.jpg"
       ],
       "stripe_payment_link": "",
       "lat": 37.1176659,
@@ -303,34 +299,33 @@
           ]
         ]
       ],
-      "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R032811"
+      "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R032811",
+      "know": "Colorado limits rain collection to 110 gallons from a home’s roof, unless the home has or qualifies for a well permit. Costilla County requires a permitted well or cistern before it issues some permits, and a septic permit for a home of at least 600 square feet.",
+      "rules": "No HOA that we know of. Check the recorded plat for covenants."
     },
     {
       "slug": "costilla-71208160",
       "upc": "71208160",
       "title": "Costilla County, Parcel 71208160",
-      "tagline": "Four-plus acres in southern Colorado, near the New Mexico line",
-      "description": "A 4.32-acre parcel in the Wild Horse Mesa subdivision of Costilla County, Colorado &mdash; Section C, Block 27, Lot 41 &mdash; in the San Luis Valley near the village of San Luis, roughly midway between Taos and Great Sand Dunes National Park. Sits just uphill from our other Costilla County listing, with the same long sightlines to the Sangre de Cristo Mountains to the east and open valley floor to the south and west. Off-grid, raw high-desert land &mdash; sage, chamisa, and big sky. The exact platted boundary shown on the map below comes straight from the county's GIS records.",
+      "tagline": "Four acres in southern Colorado, shown for information",
+      "description": "A 4.32-acre parcel in the Wild Horse Mesa subdivision of Costilla County, Colorado (Section C, Block 27, Lot 41), at about 7,975 feet. It’s a short distance uphill from our other Costilla County listing.",
       "county": "Costilla County",
       "state": "Colorado",
       "state_abbr": "CO",
       "city": "San Luis area",
       "acres": 4.32,
       "elevation_ft": 7975,
-      "access": "Platted subdivision road; high-clearance vehicle recommended; access details verified at closing",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical for the region. Confirm Costilla County wastewater regulations for your intended use.",
-      "zoning": "Costilla County agricultural — confirm specifics with county",
-      "subdistrict": "Wild Horse Mesa",
-      "reference": "Wild Horse Mesa, Section C, Block 27, Lot 41 — Parcel 71208160, Costilla County, CO",
-      "land_value_assessed": null,
+      "access": "Platted subdivision road. High-clearance vehicle recommended. Confirm legal access with the county.",
+      "utilities": "None on the lot. Ask the county what it requires for water and septic.",
+      "zoning": "Ask Costilla County for the exact zone. Its code classes most subdivisions of small lots as Estate Residential.",
+      "reference": "Wild Horse Mesa, Section C, Block 27, Lot 41, Parcel 71208160, Costilla County, CO",
       "price": 0,
       "deposit": 1000,
-      "currency": "USD",
-      "status": "available",
+      "status": "info",
       "photos": [
-        "images/mesa-3.jpg",
-        "images/mesa-2.jpg",
-        "images/mesa-1.jpg"
+        "images/area/near-jaroso.jpg",
+        "images/area/rio-grande-blanca-peak.jpg",
+        "images/area/san-luis-hills.jpg"
       ],
       "stripe_payment_link": "",
       "lat": 37.126988620990204,
@@ -383,7 +378,10 @@
           ]
         ]
       ],
-      "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R033050"
+      "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R033050",
+      "know": "Colorado limits rain collection to 110 gallons from a home’s roof, unless the home has or qualifies for a well permit. Costilla County requires a permitted well or cistern before it issues some permits, and a septic permit for a home of at least 600 square feet.",
+      "rules": "No HOA that we know of. Check the recorded plat for covenants.",
+      "notice": "This parcel is shown for information only. We’re confirming who owns it. It isn’t offered for sale here and can’t be reserved."
     }
   ]
 }

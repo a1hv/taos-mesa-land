@@ -1,8 +1,19 @@
-# Cloudflare Pages project config — needed only for the form-handling
-# email binding. See README "Forms on Cloudflare Pages".
+# Cloudflare Workers settings. Cloudflare reads this file each time it publishes
+# the site. Setup steps are in README.md.
 name = "taosmesa-land"
-pages_build_output_dir = "."
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
 
+# The site's own files. .assetsignore lists what must not be published.
+[assets]
+directory = "."
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+# Lets the forms send email. The inbox that receives them is the FORM_TO secret,
+# set in the Cloudflare dashboard, so no personal address is in this public file.
 [[send_email]]
 name = "SEND_EMAIL"
-destination_address = "alhv@pm.me"   # must be verified in Email Routing
+
+[vars]
+FORM_FROM = "forms@taosmesa.land"

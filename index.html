@@ -1,628 +1,235 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-reservations="closed">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taos Mesa Land — Small parcels of northern New Mexico, USA</title>
-<meta name="description" content="Small parcels of land on the Taos Mesa, in northern New Mexico. Sold one at a time, with a $1,000 refundable reservation deposit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land for sale near Taos, New Mexico | Taos Mesa Land</title>
+<meta name="description" content="Small off-grid parcels in Taos County, New Mexico and Costilla County, Colorado, from $5,000. See each one on the map.">
 <link rel="canonical" href="https://taosmesa.land/">
-<meta property="og:title" content="Taos Mesa Land">
-<meta property="og:description" content="Small parcels of northern New Mexico, sold one at a time.">
-<meta property="og:image" content="https://taosmesa.land/images/hero.jpg">
+<meta property="og:title" content="Land for sale near Taos, New Mexico | Taos Mesa Land">
+<meta property="og:description" content="Small off-grid parcels in Taos County, New Mexico and Costilla County, Colorado, from $5,000. See each one on the map.">
+<meta property="og:image" content="https://taosmesa.land/images/area/ute-mountain-summer.jpg">
 <meta property="og:url" content="https://taosmesa.land/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Taos Mesa Land",
-  "url": "https://taosmesa.land/",
-  "email": "hello@taosmesa.land",
-  "description": "Small parcels of high-desert land in Taos County, New Mexico and Costilla County, Colorado, sold one at a time by recorded special warranty deed — close directly in weeks, or through a licensed title company with escrow where available.",
-  "areaServed": ["Taos County, NM", "Costilla County, CO"]
-}
-</script>
-
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-
-<!-- Fonts: Fraunces + Inter, the closest Google-Fonts cousins of Willa's Typekit pairing -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-
-<!-- Leaflet -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-
-<link rel="stylesheet" href="css/design.css">
+<link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/design.css">
 
 <style>
-/* Map fills the viewport beneath the sticky header */
-.map-shell { height: calc(100vh - 90px); }
-@media (max-width: 760px) { .map-shell { height: calc(100vh - 80px); } }
-
-.intro-section { padding: var(--s-9) 0 var(--s-7); background: var(--cream); }
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: var(--s-9);
-  align-items: start;
-}
-@media (max-width: 880px) {
-  .intro-grid { grid-template-columns: 1fr; gap: var(--s-5); }
-}
-.intro-grid h2 { margin: 0; }
-
-.featured-section { padding: var(--s-7) 0 var(--s-9); }
-.section-head { text-align: center; margin-bottom: var(--s-7); }
-.section-head h2 { margin: var(--s-2) 0 var(--s-3); }
-.section-head .lede { max-width: 56ch; margin: 0 auto; }
-
-.cta-band {
-  background: var(--ink);
-  color: var(--cream);
-  padding: var(--s-9) 0;
-}
-.cta-band h2 { color: var(--cream); margin: var(--s-2) 0 var(--s-4); }
-.cta-band p { color: var(--cream-2); max-width: 56ch; margin: 0 auto var(--s-5); font-family: var(--serif); font-size: 18px; line-height: 1.55; }
+.section-head { text-align: center; margin-bottom: var(--s-6); }
+.section-head h2 { margin: 0 0 var(--s-3); }
+#parcels { padding: var(--s-8) 0; }
+.intro-section { border-top: 1px solid var(--cream-3); padding: var(--s-8) 0; }
+.intro-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s-8); align-items: start; }
+.intro-grid h2 { margin: 0; font-size: clamp(30px, 3.4vw, 44px); }
+.intro-grid p { max-width: 62ch; }
+@media (max-width: 880px) { .intro-grid { grid-template-columns: 1fr; gap: var(--s-4); } }
+.cta-band { background: var(--ink); color: var(--cream); padding: var(--s-8) 0; }
+.cta-band h2 { color: var(--cream); margin: 0 0 var(--s-4); }
+.cta-band p { color: var(--cream-2); max-width: 56ch; margin: 0 auto var(--s-4); font-size: 18px; }
+.cta-band strong { color: var(--cream); }
 .cta-band .btn { border-color: var(--cream); color: var(--cream); }
-.cta-band .btn:hover { background: var(--bronze); border-color: var(--bronze); color: var(--cream); }
-.cta-band .eyebrow { color: var(--cream-2); }
+.cta-band .btn:hover { background: var(--cream); color: var(--ink); }
+.cta-band + .site-footer, main:has(.cta-band) + .site-footer { margin-top: 0; }
 </style>
 </head>
-<body>
+<body data-page="home">
 
-<!-- HEADER (Willa-style, centered logo, nav left, CTA right) -->
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header__inner">
-    <nav class="nav" aria-label="Primary">
-      <a href="index.html" class="active">Map</a>
-      <a href="how-it-works.html">How It Works</a>
-      <a href="about.html">About Us</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Parcels</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-contact">Contact</a>
     </nav>
-
-    <a href="index.html" class="brand" aria-label="Taos Mesa Land — home">
+    <a href="index.html" class="brand" aria-label="Taos Mesa Land home page">
       <span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span>
     </a>
-
     <div class="nav-right">
-      <a href="contact.html" class="btn btn-sage" style="padding:10px 22px;">Inquire</a>
+      <a href="contact.html" class="btn btn-sage" style="padding:12px 22px;">Contact</a>
     </div>
-
-    <button class="nav-toggle" aria-label="Toggle menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M4 7h16M4 12h16M4 17h16"/>
-      </svg>
-    </button>
   </div>
 </header>
+<!-- header:end -->
 
-<!-- MAP — the centerpiece, immediately visible above the fold -->
+<main id="main">
 <section class="map-section" id="map-section">
   <div class="map-shell">
-    <div id="map"></div>
-
     <div class="map-overlay">
-      <span class="eyebrow">Taos County, New Mexico, USA</span>
-      <h1>Small parcels<br>of high desert.</h1>
-      <p>Small lots on the volcanic mesa west of the Rio Grande Gorge. Starting at $5,000. Big skies, dark nights, and a long view to the Sangre de Cristos. Click a dot to see photos and reserve.</p>
-      <a href="#featured" class="btn">View parcels</a>
+      <span class="eyebrow">New Mexico and Colorado</span>
+      <h1>Small lots for sale on the Taos Mesa</h1>
+      <p>Raw, off-grid land from $5,000. Most of it is west of the Rio Grande Gorge. Choose a dot on the map, or see the list.</p>
+      <a href="#parcels" class="btn btn-primary">View parcels</a>
     </div>
-
-    <div class="map-controls" role="group" aria-label="Basemap selector">
-      <button data-basemap="satellite">Satellite</button>
-      <button data-basemap="topo" class="active">Topo</button>
-    </div>
-
-    <div class="map-legend" aria-label="Legend">
-      <div class="map-legend__title">Status</div>
-      <div class="legend-row"><span class="legend-dot available"></span><span>Available</span></div>
-      <div class="legend-row"><span class="legend-dot reserved"></span><span>Pending</span></div>
-      <div class="legend-row"><span class="legend-dot sold"></span><span>Sold</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- INTRO -->
-<section class="intro-section">
-  <div class="container">
-    <div class="intro-grid">
-      <div>
-        <h2>The Taos Mesa, in pieces,<br>land of bone and sage.</h2>
+    <div class="map-frame">
+      <div id="map" role="region" aria-label="Map of parcels for sale"></div>
+      <div class="map-controls" role="group" aria-label="Map style">
+        <button type="button" data-basemap="satellite">Satellite</button>
+        <button type="button" data-basemap="topo" class="active">Topo</button>
       </div>
-      <div>
-        <p class="lede">There are still places in northern New Mexico where the sage runs unbroken to the horizon and you can hear coyote at dusk from your kitchen window.</p>
-        <p>We sell small, buildable parcels on the Taos Mesa &mdash; the volcanic plateau that rises west of the Rio Grande Gorge between Tres Piedras and Carson. Most are off-grid or grid-adjacent, no covenants, no HOA. They're sold one at a time, with photos, a story, and an honest description of what's there and what isn't.</p>
-        <p>Reserve any parcel with a $1,000 deposit &mdash; <strong>fully refundable for the first 48 hours, no questions asked</strong>. Close the fast, no-fee direct way &mdash; or, where a title company will write the parcel, through escrow with title insurance, at the same price. Either way you get a recorded special warranty deed, and the deposit comes off your closing price (or back in your account if you change your mind in time).</p>
+      <div class="map-legend" aria-label="Map key">
+        <div class="map-legend__title">Key</div>
+        <div class="legend-row"><span class="legend-dot available"></span><span>For sale</span></div>
+        <div class="legend-row"><span class="legend-dot reserved"></span><span>Pending</span></div>
+        <div class="legend-row"><span class="legend-dot info"></span><span>Information only</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FEATURED PARCELS -->
-<section class="section featured-section" id="featured">
+<section class="section" id="parcels">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Available</span>
-      <h2>This season's lots</h2>
-      <p class="lede">Small parcels currently on offer. Each sold individually; deeds recorded with the relevant county clerk's office.</p>
+      <h2>Parcels</h2>
+      <p class="lede">The photos show the area around each parcel, not the lot itself.</p>
     </div>
-    <div class="parcel-grid" id="featured-grid">
-      <div class="muted center" style="grid-column: 1/-1; padding: 60px 0;">Loading parcels…</div>
+    <div class="parcel-grid">
+<!-- cards:start -->
+      <a class="parcel-card" href="parcel/tres-piedras-unit-4-block-3-lot-a.html">
+        <div class="parcel-card__media">
+          <img src="images/area/ute-mountain-winter.jpg" width="1182" height="789" loading="lazy" alt="Ute Mountain in winter, New Mexico">
+          <span class="photo-tag">Photo of the area, not this lot</span>
+        </div>
+        <div class="parcel-card__county">Taos County, NM</div>
+        <h3 class="parcel-card__title">Tres Piedras, Block 3 Lot A</h3>
+        <p class="parcel-card__tagline">Half an acre at the north end of the mesa</p>
+        <div class="parcel-card__footer">
+          <span class="parcel-card__price">$5,000</span>
+          <span class="parcel-card__size">0.516 acres</span>
+        </div>
+      </a>
+      <a class="parcel-card" href="parcel/tres-piedras-estates-unit-2-block-117-lot-c.html">
+        <div class="parcel-card__media">
+          <img src="images/area/ute-mountain-summer.jpg" width="1182" height="789" loading="lazy" alt="Ute Mountain in summer, New Mexico">
+          <span class="photo-tag">Photo of the area, not this lot</span>
+        </div>
+        <div class="parcel-card__county">Taos County, NM</div>
+        <h3 class="parcel-card__title">Tres Piedras Estates, Block 117 Lot C</h3>
+        <p class="parcel-card__tagline">Half an acre in high, open country</p>
+        <div class="parcel-card__footer">
+          <span class="parcel-card__price">$5,000</span>
+          <span class="parcel-card__size">0.5 acres</span>
+        </div>
+      </a>
+      <a class="parcel-card" href="parcel/carson-estates-unit-1-block-64-lot-j.html">
+        <div class="parcel-card__media">
+          <img src="images/area/rio-grande-gorge.jpg" width="1051" height="789" loading="lazy" alt="Rio Grande Gorge and the Sangre de Cristo Mountains, New Mexico">
+          <span class="photo-tag">Photo of the area, not this lot</span>
+        </div>
+        <div class="parcel-card__county">Taos County, NM</div>
+        <h3 class="parcel-card__title">Carson Estates, Block 64 Lot J</h3>
+        <p class="parcel-card__tagline">A quarter acre near Carson</p>
+        <div class="parcel-card__footer">
+          <span class="parcel-card__price">$5,000</span>
+          <span class="parcel-card__size">0.252 acres</span>
+        </div>
+      </a>
+      <a class="parcel-card" href="parcel/costilla-71205760.html">
+        <div class="parcel-card__media">
+          <img src="images/area/san-luis-hills.jpg" width="1467" height="789" loading="lazy" alt="San Luis Hills, Colorado, with Blanca Peak behind">
+          <span class="photo-tag">Photo of the area, not this lot</span>
+        </div>
+        <div class="parcel-card__county">Costilla County, CO</div>
+        <h3 class="parcel-card__title">Costilla County, Parcel 71205760</h3>
+        <p class="parcel-card__tagline">Two and a half acres in southern Colorado</p>
+        <div class="parcel-card__footer">
+          <span class="parcel-card__price">$15,000</span>
+          <span class="parcel-card__size">2.52 acres</span>
+        </div>
+      </a>
+      <a class="parcel-card" href="parcel/costilla-71208160.html">
+        <div class="parcel-card__media">
+          <img src="images/area/near-jaroso.jpg" width="1515" height="789" loading="lazy" alt="County road at Jaroso, Colorado">
+          <div class="parcel-card__status info">Information only</div><span class="photo-tag">Photo of the area, not this lot</span>
+        </div>
+        <div class="parcel-card__county">Costilla County, CO</div>
+        <h3 class="parcel-card__title">Costilla County, Parcel 71208160</h3>
+        <p class="parcel-card__tagline">Four acres in southern Colorado, shown for information</p>
+        <div class="parcel-card__footer">
+          <span class="parcel-card__price">No price yet</span>
+          <span class="parcel-card__size">4.32 acres</span>
+        </div>
+      </a>
+<!-- cards:end -->
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
+<section class="section-tight intro-section">
+  <div class="container intro-grid">
+    <h2>What to know before you buy</h2>
+    <div>
+      <p class="lede">This is raw land. None of these parcels has a well, a septic system or a power connection.</p>
+      <p>Our Taos County lots are a quarter to half an acre. New Mexico normally requires 0.75 acre for a conventional septic system, so ask the state and the county what you can build before you reserve.</p>
+      <p>Each listing shows the parcel’s boundary and links to the county’s own record, so you can check the owner, the size and the taxes yourself.</p>
+      <p><a href="how-it-works.html#faq">Read the questions and answers</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="cta-band">
   <div class="container-narrow center">
-    <span class="eyebrow">How it works</span>
-    <h2>Reserve online.<br>Close your way.</h2>
-    <p>Click <em>reserve</em> on any parcel and pay a $1,000 deposit. The lot comes off the market for 30 days while you do your due diligence and pick a closing method &mdash; direct, or through a title company. <strong>Refundable in full for 48 hours, no questions asked.</strong> Your deposit credits to closing, or refunds for-cause during the reservation period.</p>
-    <a href="about.html" class="btn">Read the longer version</a>
+    <h2>How buying works</h2>
+    <p>A $1,000 deposit holds a parcel for 30 days while you check it out. For the first 48 hours you can get all of it back for any reason. If you buy, it comes off the price.</p>
+    <p class="if-closed"><strong>We aren’t taking reservations or deposits yet.</strong></p>
+    <a href="how-it-works.html" class="btn">See the steps</a>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
+<!-- footer:start -->
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
       <div class="footer-mark">TaosMesa.land</div>
-      <p class="small" style="color:var(--cream-3);max-width:38ch;letter-spacing:0.02em;">Small parcels of northern New Mexico, sold one at a time.</p>
+      <p style="color:var(--cream-3);max-width:38ch;">Small parcels in northern New Mexico and southern Colorado.</p>
     </div>
     <div>
-      <h4>Parcels</h4>
+      <h2>Parcels</h2>
       <ul>
         <li><a href="index.html#map-section">Map</a></li>
-        <li><a href="index.html#featured">Featured</a></li>
+        <li><a href="index.html#parcels">All parcels</a></li>
+        <li><a href="photo-credits.html">Photo credits</a></li>
       </ul>
     </div>
     <div>
-      <h4>Company</h4>
+      <h2>Buying</h2>
       <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="how-it-works.html">How It Works</a></li>
-        <li><a href="how-it-works.html#faq">FAQ</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="how-it-works.html#faq">Questions and answers</a></li>
+        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="international-buyers.html">Buying from abroad</a></li>
+        <li><a href="about.html">About us</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
     <div>
-      <h4>Legal</h4>
+      <h2>Legal</h2>
       <ul>
         <li><a href="legal/reservation-agreement.html">Reservation terms</a></li>
-        <li><a href="legal/sellers-disclosure.html">Seller's disclosure</a></li>
-        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="legal/sellers-disclosure.html">Seller’s disclosure</a></li>
         <li><a href="privacy-policy.html">Privacy policy</a></li>
         <li><a href="terms-of-use.html">Terms of use</a></li>
       </ul>
     </div>
   </div>
   <div class="site-footer__bottom">
-    <span>© <span id="year"></span> Taos Mesa Land · Taos, New Mexico</span>
-    <span>taosmesa.land</span>
+    <span>© <span data-year>2026</span> Taos Mesa Land, Taos, New Mexico</span>
   </div>
 </footer>
+<!-- footer:end -->
 
-<!-- Inline parcel data so the map works even when opened via file:// -->
-<script id="tml-data" type="application/json">{
-  "schema": "taosmesa-land-listings",
-  "version": 1,
-  "generated": "2026-08-23",
-  "site": {
-    "brand": "Taos Mesa Land",
-    "domain": "taosmesa.land",
-    "tagline": "Small parcels of northern New Mexico, sold one at a time.",
-    "contact_email": "hello@taosmesa.land",
-    "phone": ""
-  },
-  "parcels": [
-    {
-      "slug": "tres-piedras-unit-4-block-3-lot-a",
-      "upc": "1054162448471",
-      "title": "Tres Piedras, Block 3 Lot A",
-      "tagline": "A half-acre lot at the north end of the mesa",
-      "description": "A half-acre building lot in Tres Piedras Unit 4, on the northern reach of the Taos Mesa. Sage and chamisa, open horizons in every direction, and the snow-capped Sangre de Cristos on the eastern skyline. Off-grid, no covenants, no HOA. Access via the platted subdivision road. Suitable for a small build, an off-grid retreat, or simply holding a piece of this part of New Mexico.",
-      "county": "Taos County",
-      "state": "New Mexico",
-      "state_abbr": "NM",
-      "city": "Tres Piedras",
-      "acres": 0.516,
-      "elevation_ft": 7900,
-      "access": "Platted subdivision road; high-clearance vehicle recommended year-round, 4WD useful in wet weather",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
-      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
-      "subdistrict": "615",
-      "reference": "Lot A, Block 3, Tres Piedras Estates Unit 4 — Twp 27N Rge 9E Sec 1",
-      "land_value_assessed": 636,
-      "price": 5000,
-      "deposit": 1000,
-      "currency": "USD",
-      "status": "available",
-      "photos": [
-        "images/mesa-1.jpg",
-        "images/mesa-2.jpg",
-        "images/mesa-3.jpg"
-      ],
-      "stripe_payment_link": "",
-      "lat": 36.60892398338181,
-      "lon": -105.9317319098498,
-      "rings": [
-        [
-          [
-            36.6090385162222,
-            -105.931542450595
-          ],
-          [
-            36.6086811967617,
-            -105.931543918554
-          ],
-          [
-            36.6086813990631,
-            -105.931600066375
-          ],
-          [
-            36.6086833266998,
-            -105.932135454299
-          ],
-          [
-            36.6089526438293,
-            -105.932134611789
-          ],
-          [
-            36.6090424702751,
-            -105.932134330355
-          ],
-          [
-            36.6090407083889,
-            -105.931598918027
-          ],
-          [
-            36.6090405339863,
-            -105.931544442148
-          ],
-          [
-            36.6090405223695,
-            -105.931542455761
-          ],
-          [
-            36.6090385162222,
-            -105.931542450595
-          ]
-        ]
-      ],
-      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1054162448471",
-      "acct": "63592"
-    },
-    {
-      "slug": "tres-piedras-estates-unit-2-block-117-lot-c",
-      "upc": "1056166152034",
-      "title": "Tres Piedras Estates, Block 117 Lot C",
-      "tagline": "A half-acre on the high mesa, open and quiet",
-      "description": "A half-acre lot in Tres Piedras Estates Unit 2, in the rolling high country north of the main mesa. Open sage, big sky, and the kind of silence that's rare anywhere else in the contiguous United States. Off-grid, no covenants, no HOA. Build small, build smart, or just sit on it.",
-      "county": "Taos County",
-      "state": "New Mexico",
-      "state_abbr": "NM",
-      "city": "Tres Piedras",
-      "acres": 0.5,
-      "elevation_ft": 8100,
-      "access": "Platted subdivision road; high-clearance vehicle recommended year-round, 4WD useful in wet weather",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
-      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
-      "subdistrict": "615",
-      "reference": "Lot C, Block 117, Tres Piedras Estates Unit 2 — Twp 28N Rge 10E Sec 17",
-      "land_value_assessed": 636,
-      "price": 5000,
-      "deposit": 1000,
-      "currency": "USD",
-      "status": "available",
-      "photos": [
-        "images/mesa-2.jpg",
-        "images/mesa-1.jpg",
-        "images/mesa-3.jpg"
-      ],
-      "stripe_payment_link": "",
-      "lat": 36.65528472334285,
-      "lon": -105.90548922115434,
-      "rings": [
-        [
-          [
-            36.65538494789,
-            -105.9052014832
-          ],
-          [
-            36.6550578575956,
-            -105.905203178825
-          ],
-          [
-            36.6550592615008,
-            -105.905623977517
-          ],
-          [
-            36.6550597937808,
-            -105.905783493239
-          ],
-          [
-            36.6553843787393,
-            -105.905781812339
-          ],
-          [
-            36.655411259036,
-            -105.905781673665
-          ],
-          [
-            36.6554107372234,
-            -105.905624532924
-          ],
-          [
-            36.6554093264298,
-            -105.90520135548
-          ],
-          [
-            36.65538494789,
-            -105.9052014832
-          ]
-        ]
-      ],
-      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1056166152034",
-      "acct": "63143"
-    },
-    {
-      "slug": "carson-estates-unit-1-block-64-lot-j",
-      "upc": "1062153235364",
-      "title": "Carson Estates, Block 64 Lot J",
-      "tagline": "A quarter-acre near Carson, in the southern mesa",
-      "description": "A quarter-acre lot in Carson Estates Unit 1, in the southern reach of the Taos Mesa near the village of Carson. Small but real: a place to put a tiny cabin or yurt, or to hold as a foothold in northern New Mexico. Sage and chamisa, open sky, gentle topography. Off-grid; no covenants.",
-      "county": "Taos County",
-      "state": "New Mexico",
-      "state_abbr": "NM",
-      "city": "Carson",
-      "acres": 0.252,
-      "elevation_ft": 7050,
-      "access": "Platted subdivision road; high-clearance vehicle recommended year-round",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern (with optional water-hauling top-ups) is the typical setup. Drilling a well is uncommon and expensive here. Composting toilet or alternative-treatment wastewater unit recommended for sub-0.75-acre lots; conventional septic requires variance or lot-combination.",
-      "zoning": "County Rural Area (Taos County Ord. 2018-02) — single-family residential permitted, incl. off-grid; B50 on the tax rolls is an assessor code, not a zoning restriction",
-      "subdistrict": "633",
-      "reference": "Lot J, Block 64, Carson Estates Unit 1",
-      "land_value_assessed": 636,
-      "price": 5000,
-      "deposit": 1000,
-      "currency": "USD",
-      "status": "available",
-      "photos": [
-        "images/mesa-3.jpg",
-        "images/mesa-1.jpg",
-        "images/mesa-2.jpg"
-      ],
-      "stripe_payment_link": "",
-      "lat": 36.476178765385406,
-      "lon": -105.79346644171925,
-      "rings": [
-        [
-          [
-            36.4761891776683,
-            -105.79310505212
-          ],
-          [
-            36.476085342421,
-            -105.793105690661
-          ],
-          [
-            36.4760876839678,
-            -105.793625528897
-          ],
-          [
-            36.476087981414,
-            -105.793691763806
-          ],
-          [
-            36.4760879848276,
-            -105.793692656539
-          ],
-          [
-            36.4761920778119,
-            -105.79369201169
-          ],
-          [
-            36.4762625110586,
-            -105.793691579797
-          ],
-          [
-            36.4762625082594,
-            -105.793690847754
-          ],
-          [
-            36.4762622046011,
-            -105.7936260523
-          ],
-          [
-            36.4762597695415,
-            -105.793104623228
-          ],
-          [
-            36.4761891776683,
-            -105.79310505212
-          ]
-        ]
-      ],
-      "assessor_link": "http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1062153235364",
-      "acct": "5247"
-    },
-    {
-      "slug": "costilla-71205760",
-      "upc": "71205760",
-      "title": "Costilla County, Parcel 71205760",
-      "tagline": "Two and a half acres in southern Colorado, near the New Mexico line",
-      "description": "A two-and-a-half-acre parcel in Costilla County, Colorado, in the heart of the San Luis Valley near the village of San Luis &mdash; roughly midway between Taos and Great Sand Dunes National Park. The Sangre de Cristo Mountains rise to the east; the San Luis Valley stretches south and west. Off-grid, raw land, with a long horizon and the same high-desert vegetation as our Taos parcels. The exact platted boundary is shown on the map below, straight from the county's GIS records.",
-      "county": "Costilla County",
-      "state": "Colorado",
-      "state_abbr": "CO",
-      "city": "San Luis area",
-      "acres": 2.52,
-      "elevation_ft": 7600,
-      "access": "Platted subdivision road; high-clearance vehicle recommended; access details verified at closing",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical for the region. Confirm Costilla County wastewater regulations for your intended use.",
-      "zoning": "Costilla County agricultural — confirm specifics with county",
-      "subdistrict": "Wild Horse Mesa",
-      "reference": "Wild Horse Mesa, Section B1, Block 19A, Lot 22 — Parcel 71205760, Costilla County, CO",
-      "land_value_assessed": null,
-      "price": 15000,
-      "deposit": 1000,
-      "currency": "USD",
-      "status": "available",
-      "photos": [
-        "images/mesa-1.jpg",
-        "images/mesa-3.jpg",
-        "images/mesa-2.jpg"
-      ],
-      "stripe_payment_link": "",
-      "lat": 37.1176659,
-      "lon": -105.490086,
-      "rings": [
-        [
-          [
-            37.1178836388882,
-            -105.488814166323
-          ],
-          [
-            37.1172307661476,
-            -105.490536678324
-          ],
-          [
-            37.1173229594708,
-            -105.490585112391
-          ],
-          [
-            37.1175230490327,
-            -105.49069931759
-          ],
-          [
-            37.1176893650138,
-            -105.490806621321
-          ],
-          [
-            37.1183458323994,
-            -105.489074314999
-          ],
-          [
-            37.1178836388882,
-            -105.488814166323
-          ]
-        ]
-      ],
-      "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R032811"
-    },
-    {
-      "slug": "costilla-71208160",
-      "upc": "71208160",
-      "title": "Costilla County, Parcel 71208160",
-      "tagline": "Four-plus acres in southern Colorado, near the New Mexico line",
-      "description": "A 4.32-acre parcel in the Wild Horse Mesa subdivision of Costilla County, Colorado &mdash; Section C, Block 27, Lot 41 &mdash; in the San Luis Valley near the village of San Luis, roughly midway between Taos and Great Sand Dunes National Park. Sits just uphill from our other Costilla County listing, with the same long sightlines to the Sangre de Cristo Mountains to the east and open valley floor to the south and west. Off-grid, raw high-desert land &mdash; sage, chamisa, and big sky. The exact platted boundary shown on the map below comes straight from the county's GIS records.",
-      "county": "Costilla County",
-      "state": "Colorado",
-      "state_abbr": "CO",
-      "city": "San Luis area",
-      "acres": 4.32,
-      "elevation_ft": 7975,
-      "access": "Platted subdivision road; high-clearance vehicle recommended; access details verified at closing",
-      "utilities": "Off-grid &mdash; solar + rain catchment/cistern typical for the region. Confirm Costilla County wastewater regulations for your intended use.",
-      "zoning": "Costilla County agricultural — confirm specifics with county",
-      "subdistrict": "Wild Horse Mesa",
-      "reference": "Wild Horse Mesa, Section C, Block 27, Lot 41 — Parcel 71208160, Costilla County, CO",
-      "land_value_assessed": null,
-      "price": 0,
-      "deposit": 1000,
-      "currency": "USD",
-      "status": "available",
-      "photos": [
-        "images/mesa-3.jpg",
-        "images/mesa-2.jpg",
-        "images/mesa-1.jpg"
-      ],
-      "stripe_payment_link": "",
-      "lat": 37.126988620990204,
-      "lon": -105.49141716284872,
-      "rings": [
-        [
-          [
-            37.1264921060628,
-            -105.49030483806
-          ],
-          [
-            37.1262004081646,
-            -105.491089555986
-          ],
-          [
-            37.1262007190101,
-            -105.491089933279
-          ],
-          [
-            37.1274874302732,
-            -105.492653529184
-          ],
-          [
-            37.12751681828,
-            -105.492631205151
-          ],
-          [
-            37.1276207347879,
-            -105.492569963405
-          ],
-          [
-            37.1277358521098,
-            -105.492524624534
-          ],
-          [
-            37.1278621966946,
-            -105.492488857213
-          ],
-          [
-            37.1278847489713,
-            -105.492484782455
-          ],
-          [
-            37.1268504449998,
-            -105.490297300296
-          ],
-          [
-            37.1264921060628,
-            -105.49030483806
-          ]
-        ]
-      ],
-      "assessor_link": "https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R033050"
-    }
-  ]
-}</script>
-<script>
-  // Parse inline JSON if present. We detect "is the JSON inlined?" by checking
-  // whether the script tag's contents start with `{` — robust against the build
-  // script's string-replacement of any sentinel value.
-  try {
-    const el = document.getElementById('tml-data');
-    const txt = el && el.textContent && el.textContent.trim();
-    if (txt && txt.charAt(0) === '{') {
-      window.TML_DATA = JSON.parse(txt);
-    }
-  } catch (e) { console.error('Inline data parse error:', e); }
-</script>
-
-<!-- Leaflet + site JS -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script id="tml-data" type="application/json">{"parcels":[{"slug":"tres-piedras-unit-4-block-3-lot-a","upc":"1054162448471","title":"Tres Piedras, Block 3 Lot A","county":"Taos County","state_abbr":"NM","acres":0.516,"price":5000,"status":"available","lat":36.60892398338181,"lon":-105.9317319098498,"rings":[[[36.6090385162222,-105.931542450595],[36.6086811967617,-105.931543918554],[36.6086813990631,-105.931600066375],[36.6086833266998,-105.932135454299],[36.6089526438293,-105.932134611789],[36.6090424702751,-105.932134330355],[36.6090407083889,-105.931598918027],[36.6090405339863,-105.931544442148],[36.6090405223695,-105.931542455761],[36.6090385162222,-105.931542450595]]],"assessor_link":"http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1054162448471","acct":"63592","photo":"images/area/ute-mountain-winter.jpg"},{"slug":"tres-piedras-estates-unit-2-block-117-lot-c","upc":"1056166152034","title":"Tres Piedras Estates, Block 117 Lot C","county":"Taos County","state_abbr":"NM","acres":0.5,"price":5000,"status":"available","lat":36.65528472334285,"lon":-105.90548922115434,"rings":[[[36.65538494789,-105.9052014832],[36.6550578575956,-105.905203178825],[36.6550592615008,-105.905623977517],[36.6550597937808,-105.905783493239],[36.6553843787393,-105.905781812339],[36.655411259036,-105.905781673665],[36.6554107372234,-105.905624532924],[36.6554093264298,-105.90520135548],[36.65538494789,-105.9052014832]]],"assessor_link":"http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1056166152034","acct":"63143","photo":"images/area/ute-mountain-summer.jpg"},{"slug":"carson-estates-unit-1-block-64-lot-j","upc":"1062153235364","title":"Carson Estates, Block 64 Lot J","county":"Taos County","state_abbr":"NM","acres":0.252,"price":5000,"status":"available","lat":36.476178765385406,"lon":-105.79346644171925,"rings":[[[36.4761891776683,-105.79310505212],[36.476085342421,-105.793105690661],[36.4760876839678,-105.793625528897],[36.476087981414,-105.793691763806],[36.4760879848276,-105.793692656539],[36.4761920778119,-105.79369201169],[36.4762625110586,-105.793691579797],[36.4762625082594,-105.793690847754],[36.4762622046011,-105.7936260523],[36.4762597695415,-105.793104623228],[36.4761891776683,-105.79310505212]]],"assessor_link":"http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optParcel&searchterm=1062153235364","acct":"5247","photo":"images/area/rio-grande-gorge.jpg"},{"slug":"costilla-71205760","upc":"71205760","title":"Costilla County, Parcel 71205760","county":"Costilla County","state_abbr":"CO","acres":2.52,"price":15000,"status":"available","lat":37.1176659,"lon":-105.490086,"rings":[[[37.1178836388882,-105.488814166323],[37.1172307661476,-105.490536678324],[37.1173229594708,-105.490585112391],[37.1175230490327,-105.49069931759],[37.1176893650138,-105.490806621321],[37.1183458323994,-105.489074314999],[37.1178836388882,-105.488814166323]]],"assessor_link":"https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R032811","photo":"images/area/san-luis-hills.jpg"},{"slug":"costilla-71208160","upc":"71208160","title":"Costilla County, Parcel 71208160","county":"Costilla County","state_abbr":"CO","acres":4.32,"price":0,"status":"info","lat":37.126988620990204,"lon":-105.49141716284872,"rings":[[[37.1264921060628,-105.49030483806],[37.1262004081646,-105.491089555986],[37.1262007190101,-105.491089933279],[37.1274874302732,-105.492653529184],[37.12751681828,-105.492631205151],[37.1276207347879,-105.492569963405],[37.1277358521098,-105.492524624534],[37.1278621966946,-105.492488857213],[37.1278847489713,-105.492484782455],[37.1268504449998,-105.490297300296],[37.1264921060628,-105.49030483806]]],"assessor_link":"https://costilla-assessor-tyler.obus.io/assessor/taxweb/account.jsp?accountNum=R033050","photo":"images/area/near-jaroso.jpg"}]}</script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/site.js"></script>
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  TML.loadData().then((data) => {
-    TML.renderFeaturedGrid(data);
-    TML.initHomeMap(data);
-  }).catch((err) => {
-    console.error(err);
-    document.getElementById('featured-grid').innerHTML =
-      '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--terracotta)">Could not load parcels. If you opened this file directly, run a local server: <code>python3 -m http.server 8000</code></div>';
-  });
-</script>
-
 </body>
 </html>

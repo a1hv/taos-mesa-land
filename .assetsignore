@@ -1,0 +1,19 @@
+# Files in this folder that Cloudflare must not publish as web pages.
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars*
+.env*
+.DS_Store
+node_modules
+wrangler.toml
+worker
+partials
+data
+parcel/_template.html
+build_parcels.py
+__pycache__
+*.md
+*.rtf

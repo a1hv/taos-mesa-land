@@ -1,170 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-reservations="closed">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terms of Use — Taos Mesa Land</title>
-<meta name="description" content="The terms that govern your use of the taosmesa.land website.">
-<link rel="canonical" href="https://taosmesa.land/terms-of-use.html">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of use | Taos Mesa Land</title>
+<meta name="description" content="The terms for using this website.">
+<link rel="canonical" href="https://taosmesa.land/terms-of-use">
+<meta property="og:title" content="Terms of use | Taos Mesa Land">
+<meta property="og:description" content="The terms for using this website.">
+<meta property="og:image" content="https://taosmesa.land/images/area/ute-mountain-summer.jpg">
+<meta property="og:url" content="https://taosmesa.land/terms-of-use">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/design.css">
-
-<style>
-.legal-body { padding: var(--s-7) 0 var(--s-9); }
-.legal-body h1 {
-  font-size: clamp(36px, 5vw, 60px);
-  margin-bottom: var(--s-2);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.legal-body .eyebrow { margin-bottom: var(--s-4); }
-.legal-body h2 {
-  font-size: 16px;
-  font-family: var(--sans);
-  font-weight: 500;
-  margin-top: var(--s-7);
-  margin-bottom: var(--s-3);
-  color: var(--ink);
-  text-transform: uppercase;
-  letter-spacing: 0.20em;
-}
-.legal-body p, .legal-body li {
-  font-size: 16px; line-height: 1.7; color: var(--ink-2); max-width: 70ch;
-}
-.legal-body ul { padding-left: 22px; }
-.legal-body li { margin-bottom: var(--s-2); }
-.legal-body strong { color: var(--ink); font-weight: 500; }
-.legal-body em { font-style: italic; color: var(--ink); }
-.legal-body .lede {
-  font-family: var(--sans);
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--ink-2);
-  font-style: normal;
-  margin-bottom: var(--s-5);
-}
-.signoff {
-  margin-top: var(--s-8);
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--cream-3);
-  font-size: 14px;
-  color: var(--ink-3);
-  text-align: center;
-  letter-spacing: 0.04em;
-}
-</style>
 </head>
-<body>
+<body data-page="">
 
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header__inner">
-    <nav class="nav" aria-label="Primary">
-      <a href="index.html" class="nav-back" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 13 4 8 9 3"/><line x1="4" y1="8" x2="14" y2="8"/></svg>Back</a>
-      <a href="index.html">Map</a>
-      <a href="how-it-works.html">How It Works</a>
-      <a href="about.html">About Us</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Parcels</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-contact">Contact</a>
     </nav>
-    <a href="index.html" class="brand" aria-label="Taos Mesa Land — home">
+    <a href="index.html" class="brand" aria-label="Taos Mesa Land home page">
       <span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span>
     </a>
     <div class="nav-right">
-      <a href="contact.html" class="btn btn-sage" style="padding:10px 22px;">Inquire</a>
+      <a href="contact.html" class="btn btn-sage" style="padding:12px 22px;">Contact</a>
     </div>
-    <button class="nav-toggle" aria-label="Toggle menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
   </div>
 </header>
+<!-- header:end -->
 
-<section class="legal-body">
-  <div class="container-narrow">
-    <span class="eyebrow">Terms of Use</span>
-    <h1>Terms of Use</h1>
-    <p class="lede">These terms govern your use of the taosmesa.land website generally — browsing, requesting information, and using the map and listing pages. They're separate from the <a href="legal/reservation-agreement.html">Reservation Agreement</a>, which is the document that actually governs a parcel reservation once you make one. Last updated: July 2026.</p>
+<main id="main">
+<div class="back-row"><a class="nav-back" href="index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 13 4 8 9 3"/><line x1="4" y1="8" x2="14" y2="8"/></svg>All parcels</a></div>
+<div class="legal-body"><div class="container-narrow">
+<span class="eyebrow">Legal</span>
+<h1>Terms of use</h1>
+<p class="lede">These terms cover the use of this website. A reservation has its own <a href="legal/reservation-agreement.html">agreement</a>. Last updated: December 2026.</p>
 
-    <h2>1. Acceptance</h2>
-    <p>By using this website, you agree to these terms. If you don't agree with them, please don't use the site — you're welcome to contact us directly instead at <a href="mailto:hello@taosmesa.land">hello@taosmesa.land</a>.</p>
+<h2>1. Agreeing to these terms</h2>
+<p>By using this site you agree to these terms. If you don’t agree, please don’t use it.</p>
 
-    <h2>2. What this site is for</h2>
-    <p>This site is for browsing and researching parcels of land offered for sale by Taos Mesa Land, and for contacting us. Nothing on this site is an offer capable of acceptance that creates a binding purchase — a sale only becomes binding through the specific documents executed for that transaction (the Reservation Agreement, and later the Real Estate Purchase Agreement).</p>
+<h2>2. What the site is for</h2>
+<p>The site shows parcels of land and lets you contact us. A listing alone isn’t an offer that you can accept to make a binding sale. A reservation or sale is binding only under the documents for that parcel.</p>
 
-    <h2>3. Accuracy of listings and map data</h2>
-    <p>We do our best to describe every parcel accurately, and we source acreage, parcel boundaries, and geometry from county Assessor GIS records. That said: <strong>map boundaries and coordinates shown on this site are approximate</strong> and are accurate enough for identifying and navigating to a parcel, but not for siting a foundation, a fence, or any other improvement. See our <a href="legal/sellers-disclosure.html">Seller's Disclosure</a> for the full detail on what our listing data is, and isn't, good for. If you find something on a listing page that's actually wrong, please tell us — <a href="mailto:hello@taosmesa.land">hello@taosmesa.land</a>.</p>
+<h2>3. Listings and maps</h2>
+<p>Details come from county records and may contain mistakes. Boundaries and coordinates on the maps are approximate. Don’t use them to place a building or a fence. The <a href="legal/sellers-disclosure.html">Seller’s Disclosure</a> says more. If you see something wrong, email <a href="mailto:hello@taosmesa.land">hello@taosmesa.land</a>.</p>
 
-    <h2>4. Not professional advice</h2>
-    <p>Nothing on this site — including the FAQ, this page, or any other page — is legal, financial, tax, surveying, or engineering advice. We share information we believe is accurate and relevant to buying land in Taos County and Costilla County, but you should confirm anything material with a licensed professional (an attorney, surveyor, accountant, or the relevant county office) before relying on it for a real-estate decision.</p>
+<h2>4. Not professional advice</h2>
+<p>Nothing here is legal, tax, surveying or engineering advice. Check anything important with a licensed professional or the county.</p>
 
-    <h2>5. Intellectual property</h2>
-    <p>The text, photos, and design of this site belong to Taos Mesa Land [LLC formation pending; entity name appears on the deed] unless otherwise credited. You're welcome to link to or reference our listings; please don't republish our photos or written descriptions elsewhere without asking first.</p>
+<h2>5. Text and photos</h2>
+<p>The site’s text and design belong to <span class="fill" data-fill="seller">[Seller’s legal name, exactly as on the recorded deed]</span>, doing business as Taos Mesa Land. The photos belong to the people and agencies named on the <a href="photo-credits.html">photo credits</a> page, under the licenses shown there. You’re welcome to link to any page.</p>
 
-    <h2>6. Third-party links</h2>
-    <p>We link out to county Assessor and GIS sites, mapping tools, water and utility co-ops, and similar third-party resources throughout the site. We don't control those sites and aren't responsible for their content or availability.</p>
+<h2>6. Other sites</h2>
+<p>We link to county and other outside sites. We don’t control them and aren’t responsible for them.</p>
 
-    <h2>7. No warranty on the website itself</h2>
-    <p>This site is provided "as is." We try to keep it accurate and available, but we don't guarantee it will be error-free, uninterrupted, or compatible with every device or browser.</p>
+<h2>7. The website itself</h2>
+<p>The site is provided “as is”. We don’t promise that it will always work or be free of errors.</p>
 
-    <h2>8. Limitation of liability</h2>
-    <p>To the extent allowed by New Mexico law, Taos Mesa Land isn't liable for indirect, incidental, or consequential damages arising from your use of this website. This doesn't limit any specific guarantee or refund term we've made in the Reservation Agreement or Seller's Disclosure for an actual transaction — those documents control for anything related to an actual parcel reservation or purchase.</p>
+<h2>8. Limits on liability</h2>
+<p>As far as the law allows, we aren’t liable for indirect or consequential damages from using this website. This doesn’t limit any refund or promise in a Reservation Agreement or Purchase Agreement, or any right that can’t be waived.</p>
 
-    <h2>9. Governing law</h2>
-    <p>These terms are governed by the laws of the State of New Mexico. Any dispute arising from your use of this website that we can't resolve informally will be brought in the courts of Taos County, New Mexico.</p>
+<h2>9. Governing law</h2>
+<p>New Mexico law governs these terms, and disputes go to the courts of Taos County, New Mexico. Nothing here removes a consumer right that applies where you live and can’t be waived.</p>
 
-    <h2>10. Changes to these terms</h2>
-    <p>We may update this page from time to time; the "last updated" date above will reflect the most recent change. Material changes to a term that affects an active reservation won't be applied retroactively to that reservation.</p>
+<h2>10. Changes</h2>
+<p>We may update this page and the date at the top. A change won’t affect a reservation that’s already been made.</p>
+<p class="signoff"><span class="fill" data-fill="seller">[Seller’s legal name, exactly as on the recorded deed]</span>, doing business as Taos Mesa Land, Taos, New Mexico</p>
+</div></div>
+</main>
 
-    <h2>11. Contact</h2>
-    <p>Questions about these terms: <a href="mailto:hello@taosmesa.land">hello@taosmesa.land</a>.</p>
-
-    <p class="signoff">Taos Mesa Land [LLC formation pending; entity name appears on the deed] · Taos, New Mexico</p>
-
-  </div>
-</section>
-
+<!-- footer:start -->
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
       <div class="footer-mark">TaosMesa.land</div>
-      <p class="small" style="color:var(--cream-3);max-width:38ch;letter-spacing:0.02em;">Small parcels of northern New Mexico, sold one at a time.</p>
+      <p style="color:var(--cream-3);max-width:38ch;">Small parcels in northern New Mexico and southern Colorado.</p>
     </div>
     <div>
-      <h4>Parcels</h4>
+      <h2>Parcels</h2>
       <ul>
         <li><a href="index.html#map-section">Map</a></li>
-        <li><a href="index.html#featured">Featured</a></li>
+        <li><a href="index.html#parcels">All parcels</a></li>
+        <li><a href="photo-credits.html">Photo credits</a></li>
       </ul>
     </div>
     <div>
-      <h4>Company</h4>
+      <h2>Buying</h2>
       <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="how-it-works.html">How It Works</a></li>
-        <li><a href="how-it-works.html#faq">FAQ</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="how-it-works.html#faq">Questions and answers</a></li>
+        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="international-buyers.html">Buying from abroad</a></li>
+        <li><a href="about.html">About us</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
     <div>
-      <h4>Legal</h4>
+      <h2>Legal</h2>
       <ul>
         <li><a href="legal/reservation-agreement.html">Reservation terms</a></li>
-        <li><a href="legal/sellers-disclosure.html">Seller's disclosure</a></li>
-        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="legal/sellers-disclosure.html">Seller’s disclosure</a></li>
         <li><a href="privacy-policy.html">Privacy policy</a></li>
         <li><a href="terms-of-use.html">Terms of use</a></li>
       </ul>
     </div>
   </div>
   <div class="site-footer__bottom">
-    <span>© <span id="year"></span> Taos Mesa Land · Taos, New Mexico</span>
-    <span>taosmesa.land</span>
+    <span>© <span data-year>2026</span> Taos Mesa Land, Taos, New Mexico</span>
   </div>
 </footer>
+<!-- footer:end -->
 
 <script src="js/site.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

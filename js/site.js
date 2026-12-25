@@ -1,11 +1,11 @@
 /* Taos Mesa Land — shared site JS
-   Loads /data/parcels.json once, exposes data + helpers, builds the home map.
+   Draws the maps from the parcel data that build_parcels.py puts in the page,
+   and runs the phone menu and the contact forms.
 */
 (function () {
   'use strict';
 
-  const DATA_URL = 'data/parcels.json';
-  // Detect if we're one level deep (e.g. /parcel/foo.html) and adjust paths.
+  // Listing pages sit one folder down (/parcel/foo.html), so their paths need ../
   const PATH_PREFIX = window.location.pathname.includes('/parcel/') ? '../' : '';
 
   // Build a Taos County GIS webmap deep-link from a UPC. This URL goes to a real
@@ -41,28 +41,28 @@
   // loads. Revisit if the county ever fixes their Experience Builder apps.
   const COSTILLA_ARCGIS_URL = 'https://www.arcgis.com/apps/mapviewer/index.html?webmap=2bb1bf61d831423fbdb46d381cf09610';
 
-    const fmtMoney = (n) => (Number(n) > 0)
-    ? '$' + Number(n).toLocaleString('en-US')
-    : 'Price on inquiry';
+  const fmtMoney = (n) => (Number(n) > 0) ? '$' + Number(n).toLocaleString('en-US') : 'No price yet';
+  const STATUS_LABEL = { reserved: 'Pending', sold: 'Sold', info: 'Information only' };
+  const STATUS_COLOR = { reserved: '#9A4A24', sold: '#1F1B17', info: '#2E364D' };
   const fmtAcres = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ac';
 
-  // Load dataset. Prefer inline data (works over file://); fall back to fetch.
-  async function loadData() {
-    if (window.TML_DATA) return window.TML_DATA;
-    try {
-      const res = await fetch(PATH_PREFIX + DATA_URL, { cache: 'default' });
-      if (!res.ok) throw new Error('Failed to load parcels.json: ' + res.status);
-      return await res.json();
-    } catch (err) {
-      console.warn('[TML] fetch failed, no inline data available:', err.message);
-      throw err;
-    }
+  // The build script writes the parcel data into <script id="tml-data">.
+  function readData() {
+    const el = document.getElementById('tml-data');
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); }
+    catch (e) { console.error('Parcel data could not be read:', e); return null; }
+  }
+
+  function mapUnavailable(el) {
+    el.innerHTML = '<p style="padding:24px;font-size:16px;">The map could not load. Every parcel is still listed on this site, with its coordinates.</p>';
   }
 
   // ---- HOME MAP ------------------------------------------------------------
   function initHomeMap(dataset) {
     const mapEl = document.getElementById('map');
-    if (!mapEl || typeof L === 'undefined') return;
+    if (!mapEl) return;
+    if (typeof L === 'undefined') { mapUnavailable(mapEl); return; }
 
     // Center on Taos Mesa (roughly 36.46, -105.78)
     const map = L.map('map', {
@@ -154,9 +154,9 @@
 
     dataset.parcels.forEach((p) => {
       // Build the popup once per parcel; bind to both the polygon AND the marker.
-      const photoUrl = (p.photos && p.photos[0]) ? PATH_PREFIX + p.photos[0] : '';
-      const statusLabel = p.status === 'available' ? '' :
-        `<span style="color:var(--terracotta);text-transform:uppercase;letter-spacing:0.16em;font-size:10px;">${p.status === 'reserved' ? 'pending' : p.status}</span> · `;
+      const photoUrl = p.photo ? PATH_PREFIX + p.photo : '';
+      const statusRow = STATUS_LABEL[p.status]
+        ? `<div class="popup-card__row"><span>Status</span><span>${STATUS_LABEL[p.status]}</span></div>` : '';
       const upc = String(p.upc || '');
       const isTaos = /^\d{13}$/.test(upc);
       const isCostilla = p.state_abbr === 'CO';
@@ -169,19 +169,20 @@
 
       const popupHtml = `
         <div class="popup-card">
-          ${photoUrl ? `<div class="popup-card__media" style="background-image:url('${photoUrl}')"></div>` : ''}
+          ${photoUrl ? `<div class="popup-card__media" style="background-image:url('${photoUrl}')"><span class="photo-tag">Photo of the area, not this lot</span></div>` : ''}
           <div class="popup-card__body">
             <div class="popup-card__county">${p.county}, ${stateAbbr}</div>
             <h3 class="popup-card__title">${p.title}</h3>
             <div class="popup-card__row"><span>Acres</span><span>${fmtAcres(p.acres)}</span></div>
             <div class="popup-card__row"><span>Price</span><span>${fmtMoney(p.price)}</span></div>
+            ${statusRow}
             ${upc ? `<div class="popup-card__row"><span>${isTaos ? 'UPC' : 'Parcel'}</span><span class="copyable" data-copy="${upc}" title="Click to copy" style="${monoStyle}">${upc}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
             ${coordsStr ? `<div class="popup-card__row"><span>Coords</span><span class="copyable" data-copy="${coordsStr}" title="Click to copy" style="${monoStyle}">${coordsStr}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
             <div class="actions">
-              ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">Assessor ↗</a>` : ''}
-              ${arcgisHref ? `<a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">ArcGIS ↗</a>` : ''}
+              ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">County record ↗</a>` : ''}
+              ${arcgisHref ? `<a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">County map ↗</a>` : ''}
             </div>
-            <a class="popup-card__cta" href="${PATH_PREFIX}parcel/${p.slug}.html" style="display:block;margin-top:12px;">${statusLabel}View parcel →</a>
+            <a class="popup-card__cta" href="${PATH_PREFIX}parcel/${p.slug}.html" style="display:block;margin-top:12px;">View parcel</a>
           </div>
         </div>`;
       const popupOpts = { maxWidth: 360, autoPan: true };
@@ -189,8 +190,7 @@
       // Polygon outline — interactive, with hover + click popup
       if (p.rings && p.rings.length) {
         const ring = p.rings[0];
-        const color = p.status === 'reserved' ? '#B8542F' :
-                      p.status === 'sold'     ? '#221C16' : '#8C6A3A';
+        const color = STATUS_COLOR[p.status] || '#7A5A2E';
         const baseStyle = {
           color, weight: 2, fillColor: color, fillOpacity: 0.18,
           interactive: true,
@@ -218,7 +218,7 @@
         iconSize: [22, 22],
         iconAnchor: [11, 11],
       });
-      const marker = L.marker([p.lat, p.lon], { icon }).addTo(map);
+      const marker = L.marker([p.lat, p.lon], { icon, title: p.title, alt: p.title }).addTo(map);
       marker.bindPopup(popupHtml, popupOpts);
     });
 
@@ -227,10 +227,9 @@
     function fitAllParcels() {
       if (!bounds.isValid()) return;
       const ov = document.querySelector('.map-overlay');
-      const ovVisible = ov && ov.offsetParent !== null &&
-                        getComputedStyle(ov).display !== 'none';
-      // Push the fitted area right/down past the overlay card (desktop only;
-      // on mobile the overlay is hidden and normal padding applies).
+      // On phones the card sits above the map instead of over it.
+      const ovVisible = ov && getComputedStyle(ov).position === 'absolute';
+      // Push the fitted area right, past the overlay card.
       // Never let the overlay padding eat more than half the map's width
       // (narrow-but-desktop windows), or fitBounds has no room to work with.
       const maxPad = Math.max(40, mapEl.offsetWidth / 2 - 40);
@@ -261,6 +260,7 @@
     if (overlayEl) {
       overlayEl.style.transition = 'opacity 180ms ease, visibility 180ms';
       map.on('popupopen', () => {
+        if (getComputedStyle(overlayEl).position !== 'absolute') return;
         overlayEl.style.opacity = '0';
         overlayEl.style.visibility = 'hidden';
       });
@@ -307,7 +307,8 @@
 
   function initInsetMap(parcel) {
     const el = document.getElementById('inset-map');
-    if (!el || typeof L === 'undefined') return;
+    if (!el) return;
+    if (typeof L === 'undefined') { mapUnavailable(el); return; }
 
     const map = L.map('inset-map', {
       center: [parcel.lat, parcel.lon],
@@ -375,12 +376,12 @@
     // Highlighted polygon for THIS parcel — bold, prominent, clickable
     if (parcel.rings && parcel.rings.length) {
       const ring = parcel.rings[0];
-      const isReserved = parcel.status === 'reserved';
+      const color = STATUS_COLOR[parcel.status] || '#7A5A2E';
       // Two-stroke effect: thick bronze outer + cream inner for legibility
       const outerPoly = L.polygon(ring, {
-        color: isReserved ? '#B8542F' : '#8C6A3A',
+        color,
         weight: 5,
-        fillColor: isReserved ? '#B8542F' : '#8C6A3A',
+        fillColor: color,
         fillOpacity: 0.42,
         opacity: 1,
         interactive: true,
@@ -393,8 +394,7 @@
         interactive: false,  // let clicks pass through to outerPoly
       }).addTo(map);
 
-      // Build the popup with the same Assessor / ArcGIS / Google Maps links
-      // the neighbor popups have, plus a centroid coord readout.
+      // Same county links as the home map popups, plus the center point.
       const upc = String(parcel.upc || '');
       const centroidLat = parcel.lat;
       const centroidLon = parcel.lon;
@@ -403,8 +403,6 @@
       const isCostillaParcel = parcel.state_abbr === 'CO';
       const arcgisHref = /^\d{13}$/.test(upc) ? upcToArcgisUrl(upc) : (isCostillaParcel ? COSTILLA_ARCGIS_URL : '');
       const assessorHref = parcel.acct ? acctToAssessorUrl(parcel.acct) : (isCostillaParcel ? (parcel.assessor_link || '') : '');
-      const googleMapsHref = (centroidLat != null && centroidLon != null)
-        ? `https://www.google.com/maps/?q=${centroidLat},${centroidLon}` : '#';
 
       const stateAbbr = parcel.state_abbr || (parcel.state || '').split(' ').map(w => w[0]).join('').toUpperCase();
       const monoStyle = 'font-family:var(--mono);font-size:11px;';
@@ -417,8 +415,8 @@
           ${upc ? `<div class="popup-card__row"><span>${/^\d{13}$/.test(upc) ? 'UPC' : 'Parcel'}</span><span class="copyable" data-copy="${upc}" title="Click to copy" style="${monoStyle}">${upc}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
           ${coordsStr !== '—' ? `<div class="popup-card__row"><span>Coords</span><span class="copyable" data-copy="${coordsStr}" title="Click to copy" style="${monoStyle}">${coordsStr}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
           <div class="actions">
-            ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">Assessor ↗</a>` : ''}
-            ${arcgisHref ? `<a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">ArcGIS ↗</a>` : ''}
+            ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">County record ↗</a>` : ''}
+            ${arcgisHref ? `<a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">County map ↗</a>` : ''}
           </div>
         </div></div>`;
       outerPoly.bindPopup(popupHtml, { maxWidth: 360 });
@@ -502,7 +500,6 @@
                   const ownerNum = props.OwnerNum;
                   const assessorHref = ownerNum ? acctToAssessorUrl(ownerNum) : '';
                   const coordsStr = (centroidLat != null) ? `${centroidLat.toFixed(5)}, ${centroidLon.toFixed(5)}` : '—';
-                  const googleMapsHref = (centroidLat != null) ? `https://www.google.com/maps/?q=${centroidLat},${centroidLon}` : '#';
 
                   const monoStyle = 'font-family:var(--mono);font-size:11px;';
                   lyr.bindPopup(
@@ -513,8 +510,8 @@
                       <div class="popup-card__row"><span>UPC</span><span class="copyable" data-copy="${upc}" title="Click to copy" style="${monoStyle}">${upc}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>
                       ${centroidLat != null ? `<div class="popup-card__row"><span>Coords</span><span class="copyable" data-copy="${coordsStr}" title="Click to copy" style="${monoStyle}">${coordsStr}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
                       <div class="actions">
-                        ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">Assessor ↗</a>` : ''}
-                        <a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">ArcGIS ↗</a>
+                        ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">County record ↗</a>` : ''}
+                        <a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">County map ↗</a>
                       </div>
                     </div></div>`,
                     { maxWidth: 320 }
@@ -579,8 +576,8 @@
                     <div class="popup-card__row"><span>Parcel</span><span class="copyable" data-copy="${parcelNum}" title="Click to copy" style="${monoStyle}">${parcelNum}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>
                     ${centroidLat != null ? `<div class="popup-card__row"><span>Coords</span><span class="copyable" data-copy="${coordsStr}" title="Click to copy" style="${monoStyle}">${coordsStr}<svg class="copy-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="9" height="10" rx="1.2"/><path d="M3 11V3a1 1 0 0 1 1-1h7"/></svg></span></div>` : ''}
                     <div class="actions">
-                      ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">Assessor ↗</a>` : ''}
-                      <a class="pill-arcgis" href="${COSTILLA_ARCGIS_URL}" target="_blank" rel="noopener">ArcGIS ↗</a>
+                      ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">County record ↗</a>` : ''}
+                      <a class="pill-arcgis" href="${COSTILLA_ARCGIS_URL}" target="_blank" rel="noopener">County map ↗</a>
                     </div>
                   </div></div>`,
                   { maxWidth: 320 }
@@ -604,90 +601,90 @@
     fetchNeighbors();
   }
 
-  // ---- FEATURED GRID (home page) -------------------------------------------
-  function renderFeaturedGrid(dataset) {
-    const grid = document.getElementById('featured-grid');
-    if (!grid) return;
+  // ---- CONTACT FORMS -------------------------------------------------------
+  // Each form asks the server whether it can send mail before letting anyone
+  // type a long note for nothing. If it can't, Send stays off and the page says
+  // so. If a message fails, the text stays in the form and an error shows.
+  function setupForm(form) {
+    const button = form.querySelector('[type="submit"]');
+    const status = form.querySelector('.form-status');
+    const url = form.getAttribute('action');
+    const say = (text, isError) => {
+      status.textContent = text;
+      status.classList.toggle('is-error', !!isError);
+    };
+    const close = () => {
+      button.disabled = true;
+      say('Messages aren’t open yet. Please check back soon.');
+    };
 
-    // Featured grid only shows currently-available parcels. Sold and reserved
-    // parcels still render as map pins (with status badges), but the grid below
-    // the map is intended as a "what can I buy right now?" surface.
-    const available = dataset.parcels.filter((p) => p.status === 'available');
-    if (!available.length) {
-      grid.innerHTML = '<div class="muted center" style="grid-column:1/-1;padding:60px 0;">No parcels currently available. <a href="contact.html">Send a note</a> to be notified about new listings.</div>';
-      return;
-    }
-    grid.innerHTML = available.map((p) => {
-      const photo = (p.photos && p.photos[0]) ? PATH_PREFIX + p.photos[0] : '';
-      const statusBadge = p.status === 'available' ? '' :
-        `<div class="parcel-card__status ${p.status}">${p.status}</div>`;
-      const stateAbbr = p.state_abbr || (p.state || '').split(' ').map(w => w[0]).join('').toUpperCase();
-      return `
-        <a class="parcel-card" href="parcel/${p.slug}.html">
-          <div class="parcel-card__media" style="background-image:url('${photo}')">${statusBadge}</div>
-          <div class="parcel-card__body">
-            <div class="parcel-card__county">${p.county}, ${stateAbbr}</div>
-            <h3 class="parcel-card__title">${p.title}</h3>
-            <p class="muted small mb-3" style="font-style:italic;">${p.tagline}</p>
-            <dl class="parcel-card__specs">
-              <div><dt>Acres</dt><dd>${p.acres}</dd></div>
-              <div><dt>Elev.</dt><dd>${p.elevation_ft.toLocaleString()}'</dd></div>
-              <div><dt>Sub-dist.</dt><dd>${p.subdistrict || '—'}</dd></div>
-            </dl>
-            <div class="parcel-card__footer">
-              <div class="parcel-card__price">${fmtMoney(p.price)}</div>
-              <div class="parcel-card__cta">View →</div>
-            </div>
-          </div>
-        </a>`;
-    }).join('');
+    fetch(url, { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : { ready: false }))
+      .then((d) => { if (!d || d.ready !== true) close(); })
+      .catch(close);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      say('Sending…');
+      fetch(url, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d.ok === true, error: d.error })))
+        .then((res) => {
+          if (res.ok) { window.location.href = PATH_PREFIX + 'thanks.html'; return; }
+          throw new Error(res.error || '');
+        })
+        .catch((err) => {
+          button.disabled = false;
+          const detail = err && err.message && !/fetch|network|load failed/i.test(err.message) ? err.message + ' ' : '';
+          say('Your message didn’t go through. ' + detail + 'It’s still in the form, so you can try again.', true);
+        });
+    });
   }
 
-  // ---- INQUIRY FORM (per-parcel) -------------------------------------------
-  function setupInquiryForm(parcel) {
-    const form = document.getElementById('inquiry-form');
-    if (!form) return;
-    // Prefill the parcel reference
-    const ref = form.querySelector('[name="parcel"]');
-    if (ref) ref.value = `${parcel.title} (UPC ${parcel.upc})`;
-  }
-
-  // ---- PUBLIC API ----------------------------------------------------------
-  window.TML = {
-    loadData,
-    initHomeMap,
-    initInsetMap,
-    renderFeaturedGrid,
-    setupInquiryForm,
-    fmtMoney,
-    fmtAcres,
-  };
-
-  // Mobile nav toggle + back-button wiring (works on every page)
-  document.addEventListener('DOMContentLoaded', () => {
+  // ---- PHONE MENU ----------------------------------------------------------
+  function setupMenu() {
     const toggle = document.querySelector('.nav-toggle');
     const nav = document.querySelector('.nav');
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => nav.classList.toggle('open'));
-      // Auto-close the mobile menu when any nav link is tapped, so the
-      // open menu doesn't briefly cover the next page during navigation.
-      nav.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => nav.classList.remove('open'));
-      });
-    }
-
-    // Back button: prefer browser history if we have any, else go to home.
-    document.querySelectorAll('.nav-back').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
-          window.history.back();
-        } else {
-          // Fall back to whatever the href is (set per-page to a sensible home link)
-          const href = btn.getAttribute('href') || (window.location.pathname.includes('/parcel/') ? '../index.html' : 'index.html');
-          window.location.href = href;
-        }
-      });
+    if (!toggle || !nav) return;
+    const set = (open) => {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => set(!nav.classList.contains('open')));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); toggle.focus(); }
     });
-  });
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target) && !toggle.contains(e.target)) set(false);
+    });
+  }
+
+  // A link to one FAQ answer (how-it-works.html#abroad) opens that answer.
+  function openLinkedAnswer() {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+
+  function start() {
+    setupMenu();
+    document.querySelectorAll('form[data-inquiry]').forEach(setupForm);
+    document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+    openLinkedAnswer();
+    window.addEventListener('hashchange', openLinkedAnswer);
+
+    const data = readData();
+    if (!data) return;
+    if (document.getElementById('map')) initHomeMap(data);
+    const inset = document.getElementById('inset-map');
+    if (inset) {
+      const parcel = data.parcels.find((p) => p.slug === inset.getAttribute('data-slug'));
+      if (parcel) initInsetMap(parcel);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

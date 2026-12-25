@@ -1,85 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-reservations="closed">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="canonical" href="https://taosmesa.land/thanks.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message sent | Taos Mesa Land</title>
+<meta name="description" content="Your message was sent.">
+<link rel="canonical" href="https://taosmesa.land/thanks">
 <meta name="robots" content="noindex">
-<title>Thanks — Taos Mesa Land</title>
+<meta property="og:title" content="Message sent | Taos Mesa Land">
+<meta property="og:description" content="Your message was sent.">
+<meta property="og:image" content="https://taosmesa.land/images/area/ute-mountain-summer.jpg">
+<meta property="og:url" content="https://taosmesa.land/thanks">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,30..100;1,9..144,300..700,30..100&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/design.css">
-<style>
-.thanks {
-  min-height: 70vh;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center;
-  padding: var(--s-9) var(--gutter);
-}
-.thanks h1 { font-size: clamp(40px, 6vw, 80px); margin-bottom: var(--s-4); }
-.thanks p { font-size: 19px; color: var(--ink-2); max-width: 50ch; margin: 0 auto var(--s-5); }
-</style>
 </head>
-<body>
+<body data-page="">
+
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header__inner">
-    <a href="index.html" class="brand"><span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="index.html" class="nav-back" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 13 4 8 9 3"/><line x1="4" y1="8" x2="14" y2="8"/></svg>Back</a>
-      <a href="index.html">Map</a>
-      <a href="how-it-works.html">How It Works</a>
-      <a href="about.html">About Us</a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Parcels</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-contact">Contact</a>
     </nav>
+    <a href="index.html" class="brand" aria-label="Taos Mesa Land home page">
+      <span class="brand__mark">TaosMesa<span class="brand__tld">.land</span></span>
+    </a>
+    <div class="nav-right">
+      <a href="contact.html" class="btn btn-sage" style="padding:12px 22px;">Contact</a>
+    </div>
   </div>
 </header>
-<section class="thanks">
-  <div>
-    <div class="eyebrow mb-3">Sent</div>
-    <h1>Thanks for the note.</h1>
-    <p>We've got your message and we'll be in touch within a day &mdash; usually less. In the meantime, the rest of the parcels are <a href="index.html">on the map</a>.</p>
-    <a href="index.html" class="btn">Back to the map</a>
-  </div>
-</section>
+<!-- header:end -->
+
+<main id="main">
+<div class="container-narrow center" style="padding-top:var(--s-7);padding-bottom:var(--s-7);min-height:45vh;">
+  <h1 style="font-size:clamp(36px,5vw,60px);">Thanks. We got it.</h1>
+  <p class="lede">We’ll reply by email.</p>
+  <a href="index.html" class="btn">Back to the parcels</a>
+</div>
+</main>
+
+<!-- footer:start -->
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
       <div class="footer-mark">TaosMesa.land</div>
-      <p class="small" style="color:var(--cream-3);max-width:38ch;letter-spacing:0.02em;">Small parcels of northern New Mexico, sold one at a time.</p>
+      <p style="color:var(--cream-3);max-width:38ch;">Small parcels in northern New Mexico and southern Colorado.</p>
     </div>
     <div>
-      <h4>Parcels</h4>
+      <h2>Parcels</h2>
       <ul>
         <li><a href="index.html#map-section">Map</a></li>
-        <li><a href="index.html#featured">Featured</a></li>
+        <li><a href="index.html#parcels">All parcels</a></li>
+        <li><a href="photo-credits.html">Photo credits</a></li>
       </ul>
     </div>
     <div>
-      <h4>Company</h4>
+      <h2>Buying</h2>
       <ul>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="how-it-works.html">How It Works</a></li>
-        <li><a href="how-it-works.html#faq">FAQ</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="how-it-works.html#faq">Questions and answers</a></li>
+        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="international-buyers.html">Buying from abroad</a></li>
+        <li><a href="about.html">About us</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
     <div>
-      <h4>Legal</h4>
+      <h2>Legal</h2>
       <ul>
         <li><a href="legal/reservation-agreement.html">Reservation terms</a></li>
-        <li><a href="legal/sellers-disclosure.html">Seller's disclosure</a></li>
-        <li><a href="title-escrow.html">Closing, explained</a></li>
+        <li><a href="legal/sellers-disclosure.html">Seller’s disclosure</a></li>
         <li><a href="privacy-policy.html">Privacy policy</a></li>
         <li><a href="terms-of-use.html">Terms of use</a></li>
       </ul>
     </div>
   </div>
   <div class="site-footer__bottom">
-    <span>© <span id="year"></span> Taos Mesa Land · Taos, New Mexico</span>
-    <span>taosmesa.land</span>
+    <span>© <span data-year>2026</span> Taos Mesa Land, Taos, New Mexico</span>
   </div>
 </footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- footer:end -->
+
+<script src="js/site.js"></script>
 </body>
 </html>
