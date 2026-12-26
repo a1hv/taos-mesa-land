@@ -32,7 +32,7 @@ Use a **Worker**, not Pages. Cloudflare’s Pages product can’t send email.
 1. In Cloudflare, buy or add `taosmesa.land`.
 2. Go to **Workers & Pages**, create an application, and import this GitHub repository. Leave the build command empty. The deploy command is `npx wrangler deploy`. Cloudflare reads the rest from `wrangler.toml`.
 3. In the Worker’s settings, add the custom domain `taosmesa.land`.
-4. When that address opens the site, set `BASE_URL` near the top of `build_parcels.py` to `https://taosmesa.land` and run the script. Until then it’s the GitHub address, so that search engines and link previews get one that works.
+4. When that address opens the site, set `BASE_URL` near the top of `build_parcels.py` to `https://taosmesa.land` and run the script. Until then it’s the GitHub address, so that search engines and link previews get one that works. Then take GitHub out of section 3 of the privacy policy.
 
 ### Turn on the forms
 
