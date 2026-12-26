@@ -15,6 +15,7 @@ It does five things:
   5. writes sitemap.xml
 """
 import html
+import hashlib
 import json
 import re
 from datetime import date
@@ -68,6 +69,15 @@ def price(p):
     return f'${p["price"]:,}' if p.get("price") else "No price yet"
 
 
+def stamp(text):
+    """Add a short code for each file's contents to our CSS and JS addresses, so
+    a visitor's browser fetches a changed file instead of its saved old copy."""
+    def add(m):
+        digest = hashlib.sha256((SITE / m.group(2)).read_bytes()).hexdigest()[:8]
+        return f'{m.group(1)}{m.group(2)}?v={digest}"'
+    return re.sub(r'((?:href|src)="(?:\.\./)?)((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"', add, text)
+
+
 def finish(text, path, site):
     """Shared steps for every page: header, footer, seller name, open or closed."""
     root = "../" if "/" in path else ""
@@ -82,7 +92,8 @@ def finish(text, path, site):
     text = re.sub(r'<span class="\w+" data-fill="seller">.*?</span>',
                   lambda m: f'<span class="{css}" data-fill="seller">{esc(seller)}</span>', text)
     state = "open" if site["reservations_open"] else "closed"
-    return re.sub(r'data-reservations="\w+"', f'data-reservations="{state}"', text)
+    text = re.sub(r'data-reservations="\w+"', f'data-reservations="{state}"', text)
+    return stamp(text)
 
 
 def card(p, photos):

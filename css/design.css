@@ -100,6 +100,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
   margin: 0 0 var(--s-4);
   color: var(--ink);
+  text-wrap: balance; /* no single word or letter left on the last line */
 }
 
 /* H1: large editorial serif — Fraunces with mixed-case (no all-caps) */
@@ -326,7 +327,7 @@ a:hover { color: var(--bronze); border-bottom-color: var(--bronze); }
   .site-header__inner { grid-template-columns: 44px 1fr 44px; padding: 10px var(--gutter); gap: var(--s-2); }
   .brand__mark { font-size: 24px; }
   .nav .nav-contact { display: block; }
-  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0;
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; justify-self: stretch;
          flex-direction: column; align-items: flex-start; gap: 0;
          background: var(--cream); border-bottom: 1px solid var(--cream-3); }
   .nav.open { display: flex; }

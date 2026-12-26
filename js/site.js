@@ -41,6 +41,22 @@
   // loads. Revisit if the county ever fixes their Experience Builder apps.
   const COSTILLA_ARCGIS_URL = 'https://www.arcgis.com/apps/mapviewer/index.html?webmap=2bb1bf61d831423fbdb46d381cf09610';
 
+  // Costilla County shows a login page before a record. Visitors don't need an
+  // account, but nothing on that page makes it obvious.
+  const CO_HINT = '<p class="popup-card__hint">For the record, press Login under Public Users. It’s free, with no account.</p>';
+
+  // The map's own buttons and key sit on top of its pop-ups. While a pop-up is
+  // open, hide the ones in its way: all of them on a small map, and only the
+  // map-style buttons and scale on a big one.
+  function clearRoomForPopups(map, frame) {
+    if (!frame) return;
+    map.on('popupopen', () => {
+      frame.classList.add('popup-open');
+      frame.classList.toggle('popup-open--small', frame.offsetWidth < 900);
+    });
+    map.on('popupclose', () => frame.classList.remove('popup-open', 'popup-open--small'));
+  }
+
   const fmtMoney = (n) => (Number(n) > 0) ? '$' + Number(n).toLocaleString('en-US') : 'No price yet';
   const STATUS_LABEL = { reserved: 'Pending', sold: 'Sold', info: 'Information only' };
   const STATUS_COLOR = { reserved: '#9A4A24', sold: '#1F1B17', info: '#2E364D' };
@@ -71,6 +87,8 @@
       scrollWheelZoom: false,  // off until user clicks in; prevents scroll-jacking
       zoomControl: false,  // default top-left control disabled; added bottom-right below
     });
+    clearRoomForPopups(map, mapEl.closest('.map-frame'));
+
     // Zoom control on the right, stacked above the distance scale (added
     // further down) rather than Leaflet's default top-left placement.
     L.control.zoom({ position: 'bottomright' }).addTo(map);
@@ -182,6 +200,7 @@
               ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">County record ↗</a>` : ''}
               ${arcgisHref ? `<a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">County map ↗</a>` : ''}
             </div>
+            ${isCostilla ? CO_HINT : ''}
             <a class="popup-card__cta" href="${PATH_PREFIX}parcel/${p.slug}.html" style="display:block;margin-top:12px;">View parcel</a>
           </div>
         </div>`;
@@ -233,10 +252,12 @@
       // Never let the overlay padding eat more than half the map's width
       // (narrow-but-desktop windows), or fitBounds has no room to work with.
       const maxPad = Math.max(40, mapEl.offsetWidth / 2 - 40);
-      const padTL = ovVisible ? [Math.min(ov.offsetWidth + 60, maxPad), 40] : [40, 40];
+      // On a phone, also keep the pins below the map-style buttons and scale,
+      // and above the key.
+      const padTL = ovVisible ? [Math.min(ov.offsetWidth + 60, maxPad), 40] : [40, 120];
       map.fitBounds(bounds, {
         paddingTopLeft: padTL,
-        paddingBottomRight: [40, 40],
+        paddingBottomRight: ovVisible ? [40, 40] : [40, 110],
         maxZoom: 13,
       });
     }
@@ -316,6 +337,8 @@
       scrollWheelZoom: false,
       zoomControl: true,
     });
+
+    clearRoomForPopups(map, el.closest('.inset-map-wrapper'));
 
     // Two basemaps
     const satellite = L.tileLayer(
@@ -418,6 +441,7 @@
             ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">County record ↗</a>` : ''}
             ${arcgisHref ? `<a class="pill-arcgis" href="${arcgisHref}" target="_blank" rel="noopener">County map ↗</a>` : ''}
           </div>
+          ${isCostillaParcel ? CO_HINT : ''}
         </div></div>`;
       outerPoly.bindPopup(popupHtml, { maxWidth: 360 });
       outerPoly.on('add', () => {
@@ -579,6 +603,7 @@
                       ${assessorHref ? `<a class="pill-assessor" href="${assessorHref}" target="_blank" rel="noopener">County record ↗</a>` : ''}
                       <a class="pill-arcgis" href="${COSTILLA_ARCGIS_URL}" target="_blank" rel="noopener">County map ↗</a>
                     </div>
+                    ${assessorHref ? CO_HINT : ''}
                   </div></div>`,
                   { maxWidth: 320 }
                 );

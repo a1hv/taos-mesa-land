@@ -27,7 +27,9 @@
 
 @media (max-width: 760px) {
   .map-overlay { position: static; max-width: none; border: 0; background: var(--cream); padding: var(--s-5) var(--gutter) var(--s-5); }
-  .map-frame { height: 62vh; height: 62svh; min-height: 380px; }
+  .map-frame { height: 66vh; height: 66svh; min-height: 460px; }
+  /* No photo in a phone pop-up: with it, the pop-up is taller than the map. */
+  .popup-card__media { display: none; }
 }
 
 /* Basemap toggle — top right */
@@ -116,11 +118,20 @@
   min-width: 280px;
   max-width: 320px;
 }
-.leaflet-popup-close-button {
-  color: var(--ink-3) !important;
-  padding: 8px !important;
-  font-size: 18px !important;
+.leaflet-container a.leaflet-popup-close-button {
+  width: 44px; height: 44px; line-height: 44px;
+  font-size: 24px;
+  color: var(--ink);
+  background: var(--cream);
 }
+
+/* Set by site.js while a pop-up is open, so nothing covers it. */
+.popup-open .map-controls,
+.popup-open .leaflet-control-scale,
+.popup-open--small .map-legend,
+.popup-open--small .leaflet-control-zoom { visibility: hidden; }
+
+.popup-card__hint { margin: 10px 0 0 !important; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
 
 .popup-card { padding: 0; }
 .popup-card__media {
@@ -133,6 +144,7 @@
 }
 .popup-card__body { padding: 14px 18px 16px; }
 .popup-card__county {
+  padding-right: 36px; /* room for the close button */
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
