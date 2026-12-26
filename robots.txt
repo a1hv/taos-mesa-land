@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /thanks
 
-Sitemap: https://taosmesa.land/sitemap.xml
+Sitemap: https://a1hv.github.io/taos-mesa-land/sitemap.xml

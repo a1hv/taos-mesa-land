@@ -35,6 +35,7 @@
 
 .know h2 { font-size: 19px; font-weight: 600; font-family: var(--sans); letter-spacing: 0; margin: 0 0 var(--s-1); }
 .inset-map-wrapper { position: relative; }
+.inset-map-wrapper + p { margin-top: var(--s-2); }
 #inquiry { background: var(--cream-2); border-top: 1px solid var(--cream-3); padding: var(--s-8) 0; }
 #inquiry + *, main + .site-footer { margin-top: 0; }
 .inquiry-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s-8); align-items: start; }

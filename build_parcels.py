@@ -12,7 +12,7 @@ It does five things:
   2. writes the parcel cards and the map data into index.html
   3. copies partials/header.html and partials/footer.html into every page
   4. fills in the seller's name everywhere, and opens or closes reservations
-  5. writes sitemap.xml
+  5. writes sitemap.xml and robots.txt
 """
 import html
 import hashlib
@@ -22,7 +22,12 @@ from datetime import date
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
-BASE_URL = "https://taosmesa.land"
+
+# The address the site is at now. Search engines and link previews use it, so it
+# has to be one that works. When taosmesa.land is ours and connected, put
+# "https://taosmesa.land" here and run this script again.
+BASE_URL = "https://a1hv.github.io/taos-mesa-land"
+KNOWN_URLS = ("https://taosmesa.land", "https://a1hv.github.io/taos-mesa-land")
 
 # Pages listed in sitemap.xml. The two legal pages are left out while they are drafts.
 SITEMAP_PAGES = ["index.html", "how-it-works.html", "about.html", "contact.html",
@@ -78,6 +83,12 @@ def stamp(text):
     return re.sub(r'((?:href|src)="(?:\.\./)?)((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"', add, text)
 
 
+def site_address(text):
+    """Point each page's own address and preview picture at BASE_URL."""
+    old = "|".join(re.escape(u) for u in KNOWN_URLS)
+    return re.sub(rf'((?:href|content)=")(?:{old})(?=[/"])', lambda m: m.group(1) + BASE_URL, text)
+
+
 def finish(text, path, site):
     """Shared steps for every page: header, footer, seller name, open or closed."""
     root = "../" if "/" in path else ""
@@ -93,7 +104,7 @@ def finish(text, path, site):
                   lambda m: f'<span class="{css}" data-fill="seller">{esc(seller)}</span>', text)
     state = "open" if site["reservations_open"] else "closed"
     text = re.sub(r'data-reservations="\w+"', f'data-reservations="{state}"', text)
-    return stamp(text)
+    return stamp(site_address(text))
 
 
 def card(p, photos):
@@ -236,6 +247,8 @@ def main():
         write(path, finish(text, path, site))
         print(f"  updated {path}")
 
+    write("faq.html", site_address(read("faq.html")))
+
     today = date.today().isoformat()
     urls = [BASE_URL + "/" + ("" if p == "index.html" else p[:-5]) for p in SITEMAP_PAGES]
     urls += [f'{BASE_URL}/parcel/{p["slug"]}' for p in parcels]
@@ -243,7 +256,8 @@ def main():
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
           + "</urlset>\n")
-    print("  wrote sitemap.xml")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks\n\nSitemap: {BASE_URL}/sitemap.xml\n")
+    print("  wrote sitemap.xml and robots.txt")
 
 
 if __name__ == "__main__":
