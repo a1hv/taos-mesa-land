@@ -36,7 +36,7 @@ Use a **Worker**, not Pages. Cloudflare’s Pages product can’t send email.
 ### Turn on the forms
 
 1. In Cloudflare’s email settings for `taosmesa.land`, verify the inbox that should receive messages, by clicking the link Cloudflare mails to it. Turn on sending for the domain.
-2. Forward `hello@taosmesa.land` to that inbox. The legal pages use this address.
+2. Forward `hello@taosmesa.land` to that inbox. Then put the address back on the contact page, the privacy policy, the terms of use and the reservation agreement (two places, marked `[email address]`). It was taken off on December 26, 2026, because the domain wasn’t ours yet. `git log -S"mailto:hello"` finds that change.
 3. In the Worker’s settings, add a **secret** named `FORM_TO` with that inbox’s address. Don’t put the address in any file here, because this repository is public.
 4. Send a test from the contact page and from one parcel page.
 

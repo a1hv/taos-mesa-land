@@ -5,7 +5,7 @@
   "site": {
     "brand": "Taos Mesa Land",
     "domain": "taosmesa.land",
-    "contact_email": "hello@taosmesa.land",
+    "contact_email": "",
     "seller": "[Seller’s legal name, exactly as on the recorded deed]",
     "seller_note": "One place to change. Put a person's name, or a company's name and state of formation. The build script copies it to every page.",
     "reservations_open": false,
