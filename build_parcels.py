@@ -169,6 +169,7 @@ def parcel_page(p, data, photos):
         "COORDS": coords,
         "MAPS_LINK": f'https://www.google.com/maps/search/?api=1&amp;query={p["lat"]:.5f}%2C{p["lon"]:.5f}',
         "ASSESSOR_LINK": esc(p["assessor_link"]),
+        "RECORD_NOTE": " On the county’s page, press Login under Public Users. It’s free and you don’t need an account." if p["state_abbr"] == "CO" else "",
         "NOTICE": f'<div class="notice"><p><strong>{esc(p["notice"])}</strong></p></div>' if p.get("notice") else "",
         "GALLERY": gallery(p, photos), "KNOW": esc(p["know"]), "DESCRIPTION": esc(p["description"]),
         "REFERENCE": esc(p["reference"]), "ACCESS": esc(p["access"]), "UTILITIES": esc(p["utilities"]),

@@ -8,17 +8,17 @@
   // Listing pages sit one folder down (/parcel/foo.html), so their paths need ../
   const PATH_PREFIX = window.location.pathname.includes('/parcel/') ? '../' : '';
 
-  // Build a Taos County GIS webmap deep-link from a UPC. This URL goes to a real
-  // user-facing map viewer (not raw JSON), highlighting the parcel by UPC.
-  const upcToArcgisUrl = (upc) =>
-    'https://taoscountygis.maps.arcgis.com/apps/webappviewer/index.html?id=ab467cea4f974194967d9c6a4de17765'
-    + '&query=Taos_County_Online_Assessor_Data_5156,UPC_Amende,' + encodeURIComponent(upc);
+  // Taos County's public map, linked from taoscounty.org (Assessor, GIS). It
+  // opens on the whole county, not on one parcel. The county's older map
+  // (taoscountygis.maps.arcgis.com), which did, asks for a login as of
+  // December 2026, so don't go back to it without checking.
+  const TAOS_MAP_URL = 'https://experience.arcgis.com/experience/96fa9bb631a24599b679960320b8558a';
 
   // Assessor lookup deep-link works only if we have the owner-account number (acct field).
   // The lookup portal expects "<acct>.0" with leading zeros stripped.
   const acctToAssessorUrl = (acct) => {
     const num = String(parseInt(acct, 10)) + '.0';
-    return 'http://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optOwner'
+    return 'https://lookup.taoscounty.org/assessor.aspx?source=assessor&page=optOwner'
       + '&searchterm=' + num + '&select=' + num + '&selectyr=' + num;
   };
 
@@ -163,7 +163,7 @@
       const coordsStr = (p.lat != null && p.lon != null)
         ? `${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}` : '';
       const stateAbbr = p.state_abbr || (p.state || '').split(' ').map(w => w[0]).join('').toUpperCase();
-      const arcgisHref = isTaos ? upcToArcgisUrl(upc) : (isCostilla ? COSTILLA_ARCGIS_URL : '');
+      const arcgisHref = isTaos ? TAOS_MAP_URL : (isCostilla ? COSTILLA_ARCGIS_URL : '');
       const assessorHref = isTaos ? (p.acct ? acctToAssessorUrl(p.acct) : '') : (isCostilla ? (p.assessor_link || '') : '');
       const monoStyle = 'font-family:var(--mono);font-size:11px;';
 
@@ -401,7 +401,7 @@
       const coordsStr = (centroidLat != null && centroidLon != null)
         ? `${(+centroidLat).toFixed(5)}, ${(+centroidLon).toFixed(5)}` : '—';
       const isCostillaParcel = parcel.state_abbr === 'CO';
-      const arcgisHref = /^\d{13}$/.test(upc) ? upcToArcgisUrl(upc) : (isCostillaParcel ? COSTILLA_ARCGIS_URL : '');
+      const arcgisHref = /^\d{13}$/.test(upc) ? TAOS_MAP_URL : (isCostillaParcel ? COSTILLA_ARCGIS_URL : '');
       const assessorHref = parcel.acct ? acctToAssessorUrl(parcel.acct) : (isCostillaParcel ? (parcel.assessor_link || '') : '');
 
       const stateAbbr = parcel.state_abbr || (parcel.state || '').split(' ').map(w => w[0]).join('').toUpperCase();
@@ -496,7 +496,7 @@
                     centroidLat = c.lat; centroidLon = c.lng;
                   } catch (_) {}
 
-                  const arcgisHref = upcToArcgisUrl(upc);
+                  const arcgisHref = TAOS_MAP_URL;
                   const ownerNum = props.OwnerNum;
                   const assessorHref = ownerNum ? acctToAssessorUrl(ownerNum) : '';
                   const coordsStr = (centroidLat != null) ? `${centroidLat.toFixed(5)}, ${centroidLon.toFixed(5)}` : '—';
